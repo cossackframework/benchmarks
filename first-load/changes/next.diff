@@ -1,0 +1,145 @@
+diff --git a/app/actions.ts b/app/actions.ts
+new file mode 100644
+index 0000000..f4fc17a
+--- /dev/null
++++ b/app/actions.ts
+@@ -0,0 +1,7 @@
++'use server';
++
++import { addLike } from '@/lib/guestbook';
++
++export async function like() {
++  return addLike();
++}
+diff --git a/app/like-button.tsx b/app/like-button.tsx
+new file mode 100644
+index 0000000..29ed08b
+--- /dev/null
++++ b/app/like-button.tsx
+@@ -0,0 +1,9 @@
++'use client';
++
++import { useState } from 'react';
++import { like } from './actions';
++
++export function LikeButton({ initial }: { initial: number }) {
++  const [likes, setLikes] = useState(initial);
++  return <button onClick={async () => setLikes(await like())}>Like {likes}</button>;
++}
+diff --git a/app/page.tsx b/app/page.tsx
+index 3f611f9..bcd4de9 100644
+--- a/app/page.tsx
++++ b/app/page.tsx
+@@ -1,69 +1,29 @@
+-import Image from "next/image";
+-import styles from "./page.module.css";
++import { Suspense } from 'react';
++import { connection } from 'next/server';
++import { getLikes, notes } from '@/lib/guestbook';
++import { LikeButton } from './like-button';
+ 
+-export default function Home() {
++async function Guestbook() {
++  await connection();
+   return (
+-    <div className={styles.page}>
+-      <main className={styles.main}>
+-        <Image
+-          className={styles.logo}
+-          src="/next.svg"
+-          alt="Next.js logo"
+-          width={100}
+-          height={20}
+-          priority
+-        />
+-        <div className={styles.intro}>
+-          <h1>
+-            To get started, edit the{" "}
+-            <code className={styles.code}>page.tsx</code> file.
+-          </h1>
+-          <p>
+-            Looking for a starting point or more instructions? Head over to{" "}
+-            <a
+-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
+-              target="_blank"
+-              rel="noopener noreferrer"
+-            >
+-              Templates
+-            </a>{" "}
+-            or the{" "}
+-            <a
+-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
+-              target="_blank"
+-              rel="noopener noreferrer"
+-            >
+-              Learning
+-            </a>{" "}
+-            center.
+-          </p>
+-        </div>
+-        <div className={styles.ctas}>
+-          <a
+-            className={styles.primary}
+-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
+-            target="_blank"
+-            rel="noopener noreferrer"
+-          >
+-            <Image
+-              className={styles.logo}
+-              src="/vercel.svg"
+-              alt="Vercel logomark"
+-              width={16}
+-              height={14}
+-            />
+-            Deploy Now
+-          </a>
+-          <a
+-            className={styles.secondary}
+-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
+-            target="_blank"
+-            rel="noopener noreferrer"
+-          >
+-            Documentation
+-          </a>
+-        </div>
+-      </main>
+-    </div>
++    <>
++      <ul>
++        {notes.map((note) => (
++          <li key={note}>{note}</li>
++        ))}
++      </ul>
++      <LikeButton initial={getLikes()} />
++    </>
++  );
++}
++
++export default function Page() {
++  return (
++    <main>
++      <h1>Guestbook</h1>
++      <Suspense>
++        <Guestbook />
++      </Suspense>
++    </main>
+   );
+ }
+diff --git a/lib/guestbook.ts b/lib/guestbook.ts
+new file mode 100644
+index 0000000..d00b3f9
+--- /dev/null
++++ b/lib/guestbook.ts
+@@ -0,0 +1,12 @@
++export const notes = ['Hello from Kyiv', 'Lovely site', 'See you soon'];
++
++let likes = 0;
++
++export function getLikes() {
++  return likes;
++}
++
++export function addLike() {
++  likes += 1;
++  return likes;
++}

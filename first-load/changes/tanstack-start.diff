@@ -1,0 +1,61 @@
+diff --git a/src/guestbook.server.ts b/src/guestbook.server.ts
+new file mode 100644
+index 0000000..d00b3f9
+--- /dev/null
++++ b/src/guestbook.server.ts
+@@ -0,0 +1,12 @@
++export const notes = ['Hello from Kyiv', 'Lovely site', 'See you soon'];
++
++let likes = 0;
++
++export function getLikes() {
++  return likes;
++}
++
++export function addLike() {
++  likes += 1;
++  return likes;
++}
+diff --git a/src/routes/index.tsx b/src/routes/index.tsx
+index f5aca01..84c975b 100644
+--- a/src/routes/index.tsx
++++ b/src/routes/index.tsx
+@@ -1,14 +1,32 @@
++import { useState } from 'react'
+ import { createFileRoute } from '@tanstack/react-router'
++import { createServerFn } from '@tanstack/react-start'
++import { addLike, getLikes, notes } from '../guestbook.server'
+ 
+-export const Route = createFileRoute('/')({ component: Home })
++const getGuestbook = createServerFn().handler(async () => ({
++  notes,
++  likes: getLikes(),
++}))
+ 
+-function Home() {
++const like = createServerFn({ method: 'POST' }).handler(async () => addLike())
++
++export const Route = createFileRoute('/')({
++  loader: () => getGuestbook(),
++  component: Guestbook,
++})
++
++function Guestbook() {
++  const data = Route.useLoaderData()
++  const [likes, setLikes] = useState(data.likes)
+   return (
+     <main>
+-      <h1>Welcome to TanStack Start</h1>
+-      <p>
+-        Edit <code>src/routes/index.tsx</code> to get started.
+-      </p>
++      <h1>Guestbook</h1>
++      <ul>
++        {data.notes.map((note) => (
++          <li key={note}>{note}</li>
++        ))}
++      </ul>
++      <button onClick={async () => setLikes(await like())}>Like {likes}</button>
+     </main>
+   )
+ }

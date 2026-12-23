@@ -1,0 +1,12 @@
+allowBuilds:
+  esbuild: true
+  sharp: true
+  workerd: true
+minimumReleaseAgeExclude:
+  - '@cossackframework/core@0.9.11'
+  - '@cossackframework/framework@0.9.11'
+  - '@cossackframework/node-adapter@0.9.11'
+  - '@cossackframework/renderer@0.9.11'
+  - '@cossackframework/scaffold@0.9.11'
+  - '@cossackframework/typescript-plugin@0.9.11'
+  - cossack@0.9.11

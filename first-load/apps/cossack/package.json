@@ -1,0 +1,41 @@
+{
+  "name": "cossack-app",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "The Borderless TypeScript Framework",
+  "cossack": {
+    "runtime": "node",
+    "features": [],
+    "template": "0.9.11"
+  },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env scripts/dev.js",
+    "build": "vite build && vite build --ssr src/index.ts --outDir dist/server",
+    "start": "node --env-file-if-exists=.env dist/server/index.js",
+    "typecheck": "cossack typecheck",
+    "check:templates": "cossack check templates",
+    "format": "prettier --write \"src/**/*.ts\""
+  },
+  "dependencies": {
+    "@cossackframework/core": "^0.9.11",
+    "@cossackframework/framework": "^0.9.11",
+    "@cossackframework/renderer": "^0.9.11",
+    "cossack": "^0.9.11",
+    "hono": "^4.13.26",
+    "@cossackframework/node-adapter": "^0.9.11",
+    "@hono/node-server": "^2.1.6",
+    "ws": "^8.23.0"
+  },
+  "devDependencies": {
+    "@cossackframework/typescript-plugin": "^0.9.11",
+    "@types/node": "^22.0.0",
+    "@tailwindcss/vite": "^4.3.3",
+    "prettier": "^3.4.0",
+    "tailwindcss": "^4.3.3",
+    "tsx": "^4.23.0",
+    "typescript": "^7.0.2",
+    "vite": "~8.1.7",
+    "vitest": "^4.1.12",
+    "@types/ws": "^8.18.0"
+  }
+}

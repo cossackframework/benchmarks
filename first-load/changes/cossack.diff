@@ -1,0 +1,56 @@
+diff --git a/src/pages/index.ts b/src/pages/index.ts
+index f74d78f..373b270 100644
+--- a/src/pages/index.ts
++++ b/src/pages/index.ts
+@@ -1,9 +1,29 @@
+-import { Cossack, Page } from '@cossackframework/core';
++import { Cossack, Page, Server, State } from '@cossackframework/core';
+ import { html } from '@cossackframework/renderer';
++import { addLike, getLikes, notes } from '../server/guestbook';
++
++@Page()
++export default class GuestbookPage extends Cossack {
++  @State() notes: string[] = [];
++  @State() likes = 0;
++
++  async init() {
++    this.notes = notes;
++    this.likes = getLikes();
++  }
++
++  @Server()
++  async like() {
++    this.likes = addLike();
++  }
+ 
+-@Page({ transport: 'http' })
+-export default class HomePage extends Cossack {
+   render() {
+-    return html`<main><h1>Welcome to Cossack</h1><p>Edit src/pages/index.ts to get started.</p></main>`;
++    return html`
++      <main>
++        <h1>Guestbook</h1>
++        <ul>${this.notes.map((note) => html`<li>${note}</li>`)}</ul>
++        <button @click=${this.like}>Like ${this.likes}</button>
++      </main>
++    `;
+   }
+ }
+diff --git a/src/server/guestbook.ts b/src/server/guestbook.ts
+new file mode 100644
+index 0000000..d00b3f9
+--- /dev/null
++++ b/src/server/guestbook.ts
+@@ -0,0 +1,12 @@
++export const notes = ['Hello from Kyiv', 'Lovely site', 'See you soon'];
++
++let likes = 0;
++
++export function getLikes() {
++  return likes;
++}
++
++export function addLike() {
++  likes += 1;
++  return likes;
++}

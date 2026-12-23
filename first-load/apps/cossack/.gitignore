@@ -1,0 +1,14 @@
+node_modules/
+dist/
+out/
+.wrangler/
+.env*
+.dev.vars*
+!.env.example
+!.dev.vars.example
+.cossack/routes.ts
+.cossack/config.d.ts
+.cossack/preview.json
+.cossack/preview-secrets.json
+.cossack/**/*.lock
+.cossack/romedb-pending/

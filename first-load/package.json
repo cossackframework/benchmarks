@@ -1,0 +1,14 @@
+{
+  "name": "first-load-benchmark",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "setup": "node setup.mjs",
+    "measure": "node measure.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  },
+  "packageManager": "pnpm@12.10.1"
+}

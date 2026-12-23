@@ -1,0 +1,70 @@
+diff --git a/src/actions/index.ts b/src/actions/index.ts
+new file mode 100644
+index 0000000..1c05dbc
+--- /dev/null
++++ b/src/actions/index.ts
+@@ -0,0 +1,6 @@
++import { defineAction } from 'astro:actions';
++import { addLike } from '../guestbook';
++
++export const server = {
++  like: defineAction({ handler: async () => addLike() }),
++};
+diff --git a/src/components/LikeButton.tsx b/src/components/LikeButton.tsx
+new file mode 100644
+index 0000000..c739556
+--- /dev/null
++++ b/src/components/LikeButton.tsx
+@@ -0,0 +1,7 @@
++import { useState } from 'react';
++import { actions } from 'astro:actions';
++
++export default function LikeButton({ initial }: { initial: number }) {
++  const [likes, setLikes] = useState(initial);
++  return <button onClick={async () => setLikes(await actions.like.orThrow())}>Like {likes}</button>;
++}
+diff --git a/src/guestbook.ts b/src/guestbook.ts
+new file mode 100644
+index 0000000..d00b3f9
+--- /dev/null
++++ b/src/guestbook.ts
+@@ -0,0 +1,12 @@
++export const notes = ['Hello from Kyiv', 'Lovely site', 'See you soon'];
++
++let likes = 0;
++
++export function getLikes() {
++  return likes;
++}
++
++export function addLike() {
++  likes += 1;
++  return likes;
++}
+diff --git a/src/pages/index.astro b/src/pages/index.astro
+index a5dbbe0..f7d8ca0 100644
+--- a/src/pages/index.astro
++++ b/src/pages/index.astro
+@@ -1,4 +1,8 @@
+ ---
++import LikeButton from '../components/LikeButton';
++import { getLikes, notes } from '../guestbook';
++
++export const prerender = false;
+ ---
+ 
+ <html lang="en">
+@@ -11,6 +15,12 @@
+ 		<title>Astro</title>
+ 	</head>
+ 	<body>
+-		<h1>Astro</h1>
++		<main>
++			<h1>Guestbook</h1>
++			<ul>
++				{notes.map((note) => <li>{note}</li>)}
++			</ul>
++			<LikeButton client:load initial={getLikes()} />
++		</main>
+ 	</body>
+ </html>

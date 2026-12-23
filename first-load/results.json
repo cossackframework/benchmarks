@@ -1,0 +1,117 @@
+{
+  "date": "2026-12-23",
+  "node": "v24.19.0",
+  "chromium": "151.0.7922.34",
+  "results": {
+    "cossack": {
+      "framework": "@cossackframework/core",
+      "version": "0.9.11",
+      "scriptGzip": 71246,
+      "scriptBytes": 239307,
+      "htmlGzip": 686,
+      "linesAdded": 30,
+      "scripts": [
+        {
+          "path": "/assets/entry-client.i-H2LC0N.js",
+          "bytes": 236962,
+          "gzip": 70286
+        },
+        {
+          "path": "/assets/pages.QAFGgDWJ.js",
+          "bytes": 2345,
+          "gzip": 960
+        }
+      ]
+    },
+    "astro-react": {
+      "framework": "astro",
+      "version": "7.5.3",
+      "scriptGzip": 72080,
+      "scriptBytes": 228797,
+      "htmlGzip": 2435,
+      "linesAdded": 30,
+      "scripts": [
+        {
+          "path": "/_astro/client.ZuulSbmN.js",
+          "bytes": 212069,
+          "gzip": 65358
+        },
+        {
+          "path": "/_astro/LikeButton.DTPsrq2J.js",
+          "bytes": 8838,
+          "gzip": 3725
+        },
+        {
+          "path": "/_astro/react.rjRWtcm9.js",
+          "bytes": 7890,
+          "gzip": 2997
+        }
+      ]
+    },
+    "tanstack-start": {
+      "framework": "@tanstack/react-start",
+      "version": "1.170.1",
+      "scriptGzip": 112540,
+      "scriptBytes": 351920,
+      "htmlGzip": 1256,
+      "linesAdded": 31,
+      "scripts": [
+        {
+          "path": "/assets/index-JhSolJiB.js",
+          "bytes": 351439,
+          "gzip": 112188
+        },
+        {
+          "path": "/assets/routes-CRsccr-0.js",
+          "bytes": 481,
+          "gzip": 352
+        }
+      ]
+    },
+    "next": {
+      "framework": "next",
+      "version": "16.5.3",
+      "scriptGzip": 137554,
+      "scriptBytes": 461494,
+      "htmlGzip": 3102,
+      "linesAdded": 45,
+      "scripts": [
+        {
+          "path": "/_next/static/chunks/1__yky3qi2qoq.js",
+          "bytes": 229617,
+          "gzip": 72101
+        },
+        {
+          "path": "/_next/static/chunks/1x3we73_mkg1d.js",
+          "bytes": 32290,
+          "gzip": 9911
+        },
+        {
+          "path": "/_next/static/chunks/2_urpka1tf_zy.js",
+          "bytes": 14027,
+          "gzip": 3603
+        },
+        {
+          "path": "/_next/static/chunks/23ep4sqjion_2.js",
+          "bytes": 17003,
+          "gzip": 6038
+        },
+        {
+          "path": "/_next/static/chunks/41dnanr41a46s.js",
+          "bytes": 822,
+          "gzip": 505
+        },
+        {
+          "path": "/_next/static/chunks/42yqa269ptuxw.js",
+          "bytes": 157187,
+          "gzip": 41231
+        },
+        {
+          "path": "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+          "bytes": 10548,
+          "gzip": 4165
+        }
+      ]
+    }
+  }
+}
