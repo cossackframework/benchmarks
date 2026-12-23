@@ -26,20 +26,30 @@
     "astro-react": {
       "framework": "astro",
       "version": "7.5.3",
-      "scriptGzip": 72080,
-      "scriptBytes": 228797,
-      "htmlGzip": 2435,
-      "linesAdded": 30,
+      "scriptGzip": 78019,
+      "scriptBytes": 246217,
+      "htmlGzip": 2632,
+      "linesAdded": 32,
       "scripts": [
+        {
+          "path": "/_astro/client.ChiJXsfH.js",
+          "bytes": 24,
+          "gzip": 44
+        },
         {
           "path": "/_astro/client.ZuulSbmN.js",
           "bytes": 212069,
           "gzip": 65358
         },
         {
-          "path": "/_astro/LikeButton.DTPsrq2J.js",
-          "bytes": 8838,
-          "gzip": 3725
+          "path": "/_astro/ClientRouter.astro_astro_type_script_index_0_lang.DdaEWg3u.js",
+          "bytes": 17360,
+          "gzip": 5882
+        },
+        {
+          "path": "/_astro/LikeButton.BbB_i-m6.js",
+          "bytes": 8874,
+          "gzip": 3738
         },
         {
           "path": "/_astro/react.rjRWtcm9.js",
@@ -71,15 +81,20 @@
     "next": {
       "framework": "next",
       "version": "16.5.3",
-      "scriptGzip": 137554,
+      "scriptGzip": 137553,
       "scriptBytes": 461494,
-      "htmlGzip": 3102,
+      "htmlGzip": 2954,
       "linesAdded": 45,
       "scripts": [
         {
           "path": "/_next/static/chunks/1__yky3qi2qoq.js",
           "bytes": 229617,
           "gzip": 72101
+        },
+        {
+          "path": "/_next/static/chunks/1d4_w5zz6dqpo.js",
+          "bytes": 822,
+          "gzip": 504
         },
         {
           "path": "/_next/static/chunks/1x3we73_mkg1d.js",
@@ -95,11 +110,6 @@
           "path": "/_next/static/chunks/23ep4sqjion_2.js",
           "bytes": 17003,
           "gzip": 6038
-        },
-        {
-          "path": "/_next/static/chunks/41dnanr41a46s.js",
-          "bytes": 822,
-          "gzip": 505
         },
         {
           "path": "/_next/static/chunks/42yqa269ptuxw.js",

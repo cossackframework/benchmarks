@@ -1,0 +1,19 @@
+{
+  "name": "server-benchmark",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "setup": "node setup.mjs",
+    "requests": "sh isolated.sh node requests.mjs",
+    "start": "sh isolated.sh node start.mjs",
+    "builds": "sh isolated.sh node builds.mjs",
+    "dev": "sh isolated.sh node dev.mjs",
+    "browser": "sh isolated.sh node browser.mjs"
+  },
+  "devDependencies": {
+    "autocannon": "9.0.0",
+    "playwright": "1.62.1"
+  },
+  "packageManager": "pnpm@12.10.1"
+}

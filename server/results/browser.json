@@ -1,0 +1,171 @@
+{
+  "date": "2026-12-23",
+  "cpu": "Intel(R) Xeon(R) CPU E5-2673 v4 @ 2.30GHz",
+  "loadAverage": 3.3,
+  "node": "v24.19.0",
+  "versions": {
+    "cossack": "0.9.11",
+    "astro-react": "7.5.3",
+    "tanstack-start": "1.170.1",
+    "next": "16.5.3"
+  },
+  "php": {
+    "laravel": "Laravel Framework 13.49.0",
+    "fpm": "PHP 8.3.6 (cli) (built: Dec 17 2026 16:03:43) (NTS)",
+    "octane": "FrankenPHP v1.14.2 PHP 8.6.1 Caddy v2.11.9 h1:bhZtcRKQOq0fuLvEgCdPYvUxXyGn9kzjG4lh2332DTE="
+  },
+  "core": "60",
+  "rounds": 7,
+  "chromium": "151.0.7922.34",
+  "profiles": {
+    "desktop": null,
+    "phone": {
+      "latency": 150,
+      "downloadThroughput": 209715.2,
+      "uploadThroughput": 96000,
+      "slowdown": 4
+    }
+  },
+  "results": {
+    "cossack": {
+      "desktop": {
+        "firstByte": 6.8,
+        "firstPaint": 60,
+        "largestPaint": 60,
+        "works": 152.4,
+        "answer": 171.5,
+        "blocked": 0,
+        "bytes": 72272
+      },
+      "phone": {
+        "firstByte": 7,
+        "firstPaint": 288,
+        "largestPaint": 288,
+        "works": 914,
+        "answer": 1132.9,
+        "blocked": 52,
+        "bytes": 72285
+      }
+    },
+    "astro-react": {
+      "desktop": {
+        "firstByte": 6,
+        "firstPaint": 64,
+        "largestPaint": 64,
+        "works": 139.3,
+        "answer": 159.6,
+        "blocked": 0,
+        "bytes": 80962
+      },
+      "phone": {
+        "firstByte": 7.5,
+        "firstPaint": 300,
+        "largestPaint": 300,
+        "works": 1100,
+        "answer": 1258.6,
+        "blocked": 70,
+        "bytes": 80977
+      }
+    },
+    "tanstack-start": {
+      "desktop": {
+        "firstByte": 7.7,
+        "firstPaint": 88,
+        "largestPaint": 88,
+        "works": 179.6,
+        "answer": 206.8,
+        "blocked": 0,
+        "bytes": 114283
+      },
+      "phone": {
+        "firstByte": 7.3,
+        "firstPaint": 432,
+        "largestPaint": 432,
+        "works": 1254.6,
+        "answer": 1470.7,
+        "blocked": 145,
+        "bytes": 114290
+      }
+    },
+    "next": {
+      "desktop": {
+        "firstByte": 8.3,
+        "firstPaint": 84,
+        "largestPaint": 84,
+        "works": 377.5,
+        "answer": 411.1,
+        "blocked": 24,
+        "bytes": 141403
+      },
+      "phone": {
+        "firstByte": 7.7,
+        "firstPaint": 416,
+        "largestPaint": 416,
+        "works": 1653,
+        "answer": 1694.3,
+        "blocked": 299,
+        "bytes": 141404
+      }
+    },
+    "next-dynamic": {
+      "desktop": {
+        "firstByte": 16.3,
+        "firstPaint": 96,
+        "largestPaint": 96,
+        "works": 219.7,
+        "answer": 249.3,
+        "blocked": 20,
+        "bytes": 140093
+      },
+      "phone": {
+        "firstByte": 12.7,
+        "firstPaint": 416,
+        "largestPaint": 416,
+        "works": 1630.1,
+        "answer": 1666.9,
+        "blocked": 272,
+        "bytes": 140105
+      }
+    },
+    "laravel-fpm": {
+      "desktop": {
+        "firstByte": 16.7,
+        "firstPaint": 68,
+        "largestPaint": 68,
+        "works": 132.8,
+        "answer": 188,
+        "blocked": 0,
+        "bytes": 88181
+      },
+      "phone": {
+        "firstByte": 16.6,
+        "firstPaint": 304,
+        "largestPaint": 304,
+        "works": 1115.3,
+        "answer": 1188.1,
+        "blocked": 0,
+        "bytes": 88179
+      }
+    },
+    "laravel-octane": {
+      "desktop": {
+        "firstByte": 10.9,
+        "firstPaint": 56,
+        "largestPaint": 56,
+        "works": 133.2,
+        "answer": 181.7,
+        "blocked": 0,
+        "bytes": 88145
+      },
+      "phone": {
+        "firstByte": 11.2,
+        "firstPaint": 292,
+        "largestPaint": 292,
+        "works": 1096.6,
+        "answer": 1165,
+        "blocked": 0,
+        "bytes": 88151
+      }
+    }
+  }
+}

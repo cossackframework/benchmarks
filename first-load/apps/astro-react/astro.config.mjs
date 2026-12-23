@@ -6,6 +6,8 @@ import react from '@astrojs/react';
 
 // https://astro.build/config
 export default defineConfig({
+  // For server/dev.mjs: no developer tools in any app.
+  devToolbar: { enabled: false },
   adapter: node({
     mode: 'standalone'
   }),

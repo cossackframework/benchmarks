@@ -42,11 +42,12 @@ index 0000000..d00b3f9
 +  return likes;
 +}
 diff --git a/src/pages/index.astro b/src/pages/index.astro
-index a5dbbe0..f7d8ca0 100644
+index a5dbbe0..f5e431d 100644
 --- a/src/pages/index.astro
 +++ b/src/pages/index.astro
-@@ -1,4 +1,8 @@
+@@ -1,4 +1,9 @@
  ---
++import { ClientRouter } from 'astro:transitions';
 +import LikeButton from '../components/LikeButton';
 +import { getLikes, notes } from '../guestbook';
 +
@@ -54,8 +55,11 @@ index a5dbbe0..f7d8ca0 100644
  ---
  
  <html lang="en">
-@@ -11,6 +15,12 @@
+@@ -9,8 +14,15 @@
+ 		<meta name="viewport" content="width=device-width" />
+ 		<meta name="generator" content={Astro.generator} />
  		<title>Astro</title>
++		<ClientRouter />
  	</head>
  	<body>
 -		<h1>Astro</h1>
