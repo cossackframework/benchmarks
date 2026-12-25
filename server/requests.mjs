@@ -3,6 +3,7 @@ import { execFileSync, spawn } from 'node:child_process';
 import path from 'node:path';
 import { chromium } from 'playwright';
 import { check, core, cpu, launch, median, root, save, sleep, stop, untilReady } from './common.mjs';
+import { reset, useApp } from '../first-load/users.mjs';
 import { servers, workers } from './servers.mjs';
 
 const loadCores = process.env.LOAD_CORES ?? '4-7';
@@ -26,30 +27,20 @@ const pace = () => Number(execFileSync('taskset', ['-c', core, process.execPath,
 let best = Math.min(...Array.from({ length: 10 }, pace));
 
 const browser = await chromium.launch();
-/** The page must work: the content is there, the button counts without a reload, and the next page has the new count, so it is not a cached copy. */
-async function use(url) {
+/** The app must work, and the next page must have the changes, so it is not a cached copy. */
+async function use(server) {
   const page = await browser.newPage();
-  try {
-    await page.goto(url, { waitUntil: 'networkidle' });
-    const count = async () => Number((await page.locator('main button').innerText()).match(/\d+/)[0]);
-    check(await page.locator('main ul li').count() === 3, 'the page does not show three notes');
-    const before = await count();
-    await page.evaluate(() => { window.stillHere = true; });
-    await page.locator('main button').click();
-    await page.waitForFunction(value => Number(document.querySelector('main button').innerText.match(/\d+/)[0]) === value, before + 1, { timeout: 10_000 });
-    check(await page.evaluate(() => window.stillHere === true), 'the button reloaded the page');
-    const text = (await (await fetch(url)).text()).replaceAll(/<!--.*?-->/gs, '');
-    check(new RegExp(`Like\\s*${before + 1}\\b`).test(text), 'the next page does not have the new count');
-  } finally { await page.close(); }
+  try { await page.goto(server.url, { waitUntil: 'networkidle' }); await useApp(page, server.cwd); } finally { await page.close(); reset(server.cwd); }
 }
 
 const list = servers().filter(server => !wanted.length || wanted.includes(server.name));
 const results = {};
 try {
   for (const server of list) {
+    reset(server.cwd);
     launch(server);
     const html = await untilReady(server);
-    if (server.name !== 'plain-node') await use(server.url).catch(error => { throw new Error(`${server.name}: ${error.message}`); });
+    if (server.name !== 'plain-node') await use(server).catch(error => { throw new Error(`${server.name}: ${error.message}`); });
     results[server.name] = { rounds: [], htmlBytes: Buffer.byteLength(html) };
     // Node.js and PHP both get faster while they learn which code is hot. The rounds start after that.
     await load(server.url, warmUp);

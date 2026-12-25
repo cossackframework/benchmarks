@@ -1,7 +1,7 @@
 node_modules/
 dist/
 out/
-.wrangler/
+.cloudflare/
 .env*
 .dev.vars*
 !.env.example
@@ -12,3 +12,5 @@ out/
 .cossack/preview-secrets.json
 .cossack/**/*.lock
 .cossack/romedb-pending/
+
+/data

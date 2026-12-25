@@ -1,61 +1,101 @@
 diff --git a/src/actions/index.ts b/src/actions/index.ts
 new file mode 100644
-index 0000000..1c05dbc
+index 0000000..445de88
 --- /dev/null
 +++ b/src/actions/index.ts
-@@ -0,0 +1,6 @@
+@@ -0,0 +1,14 @@
 +import { defineAction } from 'astro:actions';
-+import { addLike } from '../guestbook';
++import { deleteUser, getUsers, saveUser, type UserInput } from '../users';
 +
 +export const server = {
-+  like: defineAction({ handler: async () => addLike() }),
++  save: defineAction({
++    handler: async (input: UserInput) => ({ error: saveUser(input), users: await getUsers() }),
++  }),
++  remove: defineAction({
++    handler: async (id: number) => {
++      deleteUser(id);
++      return getUsers();
++    },
++  }),
 +};
-diff --git a/src/components/LikeButton.tsx b/src/components/LikeButton.tsx
+diff --git a/src/components/Users.tsx b/src/components/Users.tsx
 new file mode 100644
-index 0000000..c739556
+index 0000000..02ea2a8
 --- /dev/null
-+++ b/src/components/LikeButton.tsx
-@@ -0,0 +1,7 @@
-+import { useState } from 'react';
++++ b/src/components/Users.tsx
+@@ -0,0 +1,57 @@
++import { useState, type SubmitEvent } from 'react';
 +import { actions } from 'astro:actions';
++import type { User } from '../users';
 +
-+export default function LikeButton({ initial }: { initial: number }) {
-+  const [likes, setLikes] = useState(initial);
-+  return <button onClick={async () => setLikes(await actions.like.orThrow())}>Like {likes}</button>;
-+}
-diff --git a/src/guestbook.ts b/src/guestbook.ts
-new file mode 100644
-index 0000000..d00b3f9
---- /dev/null
-+++ b/src/guestbook.ts
-@@ -0,0 +1,12 @@
-+export const notes = ['Hello from Kyiv', 'Lovely site', 'See you soon'];
++export default function Users({ initial }: { initial: User[] }) {
++  const [users, setUsers] = useState(initial);
++  const [editing, setEditing] = useState<User>();
++  const [error, setError] = useState('');
 +
-+let likes = 0;
++  async function submit(event: SubmitEvent<HTMLFormElement>) {
++    event.preventDefault();
++    const form = event.currentTarget;
++    const { error, users } = await actions.save.orThrow({ ...editing, ...Object.fromEntries(new FormData(form)) });
++    setError(error);
++    if (error) return;
++    setUsers(users);
++    setEditing(undefined);
++    form.reset();
++  }
 +
-+export function getLikes() {
-+  return likes;
-+}
-+
-+export function addLike() {
-+  likes += 1;
-+  return likes;
++  return (
++    <main>
++      <h1>Users</h1>
++      <form key={editing?.id} onSubmit={submit}>
++        <label>Name <input name="name" defaultValue={editing?.name} /></label>
++        <label>Email <input name="email" defaultValue={editing?.email} /></label>
++        <label>
++          Role
++          <select name="role" defaultValue={editing?.role}>
++            {['Admin', 'Editor', 'Viewer'].map((role) => <option key={role}>{role}</option>)}
++          </select>
++        </label>
++        <button>{editing ? 'Save' : 'Add'}</button>
++        {editing && <button type="button" onClick={() => setEditing(undefined)}>Cancel</button>}
++        {error && <p role="alert">{error}</p>}
++      </form>
++      <table>
++        <thead>
++          <tr><th>Name</th><th>Email</th><th>Role</th><th></th></tr>
++        </thead>
++        <tbody>
++          {users.map((user) => (
++            <tr key={user.id}>
++              <td>{user.name}</td>
++              <td>{user.email}</td>
++              <td>{user.role}</td>
++              <td>
++                <button onClick={() => setEditing(user)}>Edit</button>
++                <button onClick={() => actions.remove.orThrow(user.id).then(setUsers)}>Delete</button>
++              </td>
++            </tr>
++          ))}
++        </tbody>
++      </table>
++    </main>
++  );
 +}
 diff --git a/src/pages/index.astro b/src/pages/index.astro
-index a5dbbe0..f5e431d 100644
+index a5dbbe0..0743ec9 100644
 --- a/src/pages/index.astro
 +++ b/src/pages/index.astro
 @@ -1,4 +1,9 @@
  ---
 +import { ClientRouter } from 'astro:transitions';
-+import LikeButton from '../components/LikeButton';
-+import { getLikes, notes } from '../guestbook';
++import Users from '../components/Users';
++import { getUsers } from '../users';
 +
 +export const prerender = false;
  ---
  
  <html lang="en">
-@@ -9,8 +14,15 @@
+@@ -9,8 +14,9 @@
  		<meta name="viewport" content="width=device-width" />
  		<meta name="generator" content={Astro.generator} />
  		<title>Astro</title>
@@ -63,12 +103,55 @@ index a5dbbe0..f5e431d 100644
  	</head>
  	<body>
 -		<h1>Astro</h1>
-+		<main>
-+			<h1>Guestbook</h1>
-+			<ul>
-+				{notes.map((note) => <li>{note}</li>)}
-+			</ul>
-+			<LikeButton client:load initial={getLikes()} />
-+		</main>
++		<Users client:load initial={await getUsers()} />
  	</body>
  </html>
+diff --git a/src/users.ts b/src/users.ts
+new file mode 100644
+index 0000000..80e36a2
+--- /dev/null
++++ b/src/users.ts
+@@ -0,0 +1,43 @@
++import { readFileSync, renameSync, writeFileSync } from 'node:fs';
++import { readFile } from 'node:fs/promises';
++
++export interface User {
++  id: number;
++  name: string;
++  email: string;
++  role: string;
++}
++
++export type UserInput = { [key in keyof User]?: unknown };
++
++const file = 'data/users.json';
++
++export async function getUsers(): Promise<User[]> {
++  return JSON.parse(await readFile(file, 'utf8'));
++}
++
++function change(update: (users: User[]) => User[]) {
++  const users = update(JSON.parse(readFileSync(file, 'utf8')));
++  writeFileSync(`${file}.tmp`, JSON.stringify(users, null, 2));
++  renameSync(`${file}.tmp`, file);
++}
++
++/** Adds a user, or changes the one with this id. Returns what is wrong with the input, or an empty string. */
++export function saveUser(input: UserInput): string {
++  const name = String(input.name ?? '').trim();
++  const email = String(input.email ?? '').trim();
++  const role = String(input.role);
++  if (!name) return 'Enter a name';
++  if (!/^\S+@\S+\.\S+$/.test(email)) return 'Enter a valid email address';
++  if (!['Admin', 'Editor', 'Viewer'].includes(role)) return 'Choose a role';
++  change((users) => {
++    const id = Number(input.id) || Math.max(0, ...users.map((user) => user.id)) + 1;
++    const user = { id, name, email, role };
++    return input.id ? users.map((old) => (old.id === id ? user : old)) : [...users, user];
++  });
++  return '';
++}
++
++export function deleteUser(id: number) {
++  change((users) => users.filter((user) => user.id !== id));
++}

@@ -1,46 +1,43 @@
 diff --git a/app/actions.ts b/app/actions.ts
 new file mode 100644
-index 0000000..f4fc17a
+index 0000000..e1ab589
 --- /dev/null
 +++ b/app/actions.ts
-@@ -0,0 +1,7 @@
+@@ -0,0 +1,15 @@
 +'use server';
 +
-+import { addLike } from '@/lib/guestbook';
++import { refresh } from 'next/cache';
++import { deleteUser, saveUser, type UserInput } from '@/lib/users';
 +
-+export async function like() {
-+  return addLike();
++export async function save(input: UserInput) {
++  const error = saveUser(input);
++  refresh();
++  return error;
 +}
-diff --git a/app/like-button.tsx b/app/like-button.tsx
-new file mode 100644
-index 0000000..29ed08b
---- /dev/null
-+++ b/app/like-button.tsx
-@@ -0,0 +1,9 @@
-+'use client';
 +
-+import { useState } from 'react';
-+import { like } from './actions';
-+
-+export function LikeButton({ initial }: { initial: number }) {
-+  const [likes, setLikes] = useState(initial);
-+  return <button onClick={async () => setLikes(await like())}>Like {likes}</button>;
++export async function remove(id: number) {
++  deleteUser(id);
++  refresh();
 +}
 diff --git a/app/page.tsx b/app/page.tsx
-index 3f611f9..bcd4de9 100644
+index 3f611f9..c2776cf 100644
 --- a/app/page.tsx
 +++ b/app/page.tsx
-@@ -1,69 +1,29 @@
+@@ -1,69 +1,17 @@
 -import Image from "next/image";
 -import styles from "./page.module.css";
 +import { Suspense } from 'react';
 +import { connection } from 'next/server';
-+import { getLikes, notes } from '@/lib/guestbook';
-+import { LikeButton } from './like-button';
++import { getUsers } from '@/lib/users';
++import { Users } from './users';
  
 -export default function Home() {
-+async function Guestbook() {
++async function UserList() {
 +  await connection();
++  return <Users users={await getUsers()} />;
++}
++
++export default function Page() {
    return (
 -    <div className={styles.page}>
 -      <main className={styles.main}>
@@ -104,42 +101,120 @@ index 3f611f9..bcd4de9 100644
 -        </div>
 -      </main>
 -    </div>
-+    <>
-+      <ul>
-+        {notes.map((note) => (
-+          <li key={note}>{note}</li>
-+        ))}
-+      </ul>
-+      <LikeButton initial={getLikes()} />
-+    </>
-+  );
-+}
-+
-+export default function Page() {
-+  return (
-+    <main>
-+      <h1>Guestbook</h1>
-+      <Suspense>
-+        <Guestbook />
-+      </Suspense>
-+    </main>
++    <Suspense>
++      <UserList />
++    </Suspense>
    );
  }
-diff --git a/lib/guestbook.ts b/lib/guestbook.ts
+diff --git a/app/users.tsx b/app/users.tsx
 new file mode 100644
-index 0000000..d00b3f9
+index 0000000..b9108b4
 --- /dev/null
-+++ b/lib/guestbook.ts
-@@ -0,0 +1,12 @@
-+export const notes = ['Hello from Kyiv', 'Lovely site', 'See you soon'];
++++ b/app/users.tsx
+@@ -0,0 +1,57 @@
++'use client';
 +
-+let likes = 0;
++import { useState, type SubmitEvent } from 'react';
++import type { User } from '@/lib/users';
++import { remove, save } from './actions';
 +
-+export function getLikes() {
-+  return likes;
++export function Users({ users }: { users: User[] }) {
++  const [editing, setEditing] = useState<User>();
++  const [error, setError] = useState('');
++
++  async function submit(event: SubmitEvent<HTMLFormElement>) {
++    event.preventDefault();
++    const form = event.currentTarget;
++    const error = await save({ ...editing, ...Object.fromEntries(new FormData(form)) });
++    setError(error);
++    if (error) return;
++    setEditing(undefined);
++    form.reset();
++  }
++
++  return (
++    <main>
++      <h1>Users</h1>
++      <form key={editing?.id} onSubmit={submit}>
++        <label>Name <input name="name" defaultValue={editing?.name} /></label>
++        <label>Email <input name="email" defaultValue={editing?.email} /></label>
++        <label>
++          Role
++          <select name="role" defaultValue={editing?.role}>
++            {['Admin', 'Editor', 'Viewer'].map((role) => <option key={role}>{role}</option>)}
++          </select>
++        </label>
++        <button>{editing ? 'Save' : 'Add'}</button>
++        {editing && <button type="button" onClick={() => setEditing(undefined)}>Cancel</button>}
++        {error && <p role="alert">{error}</p>}
++      </form>
++      <table>
++        <thead>
++          <tr><th>Name</th><th>Email</th><th>Role</th><th></th></tr>
++        </thead>
++        <tbody>
++          {users.map((user) => (
++            <tr key={user.id}>
++              <td>{user.name}</td>
++              <td>{user.email}</td>
++              <td>{user.role}</td>
++              <td>
++                <button onClick={() => setEditing(user)}>Edit</button>
++                <button onClick={() => remove(user.id)}>Delete</button>
++              </td>
++            </tr>
++          ))}
++        </tbody>
++      </table>
++    </main>
++  );
++}
+diff --git a/lib/users.ts b/lib/users.ts
+new file mode 100644
+index 0000000..80e36a2
+--- /dev/null
++++ b/lib/users.ts
+@@ -0,0 +1,43 @@
++import { readFileSync, renameSync, writeFileSync } from 'node:fs';
++import { readFile } from 'node:fs/promises';
++
++export interface User {
++  id: number;
++  name: string;
++  email: string;
++  role: string;
 +}
 +
-+export function addLike() {
-+  likes += 1;
-+  return likes;
++export type UserInput = { [key in keyof User]?: unknown };
++
++const file = 'data/users.json';
++
++export async function getUsers(): Promise<User[]> {
++  return JSON.parse(await readFile(file, 'utf8'));
++}
++
++function change(update: (users: User[]) => User[]) {
++  const users = update(JSON.parse(readFileSync(file, 'utf8')));
++  writeFileSync(`${file}.tmp`, JSON.stringify(users, null, 2));
++  renameSync(`${file}.tmp`, file);
++}
++
++/** Adds a user, or changes the one with this id. Returns what is wrong with the input, or an empty string. */
++export function saveUser(input: UserInput): string {
++  const name = String(input.name ?? '').trim();
++  const email = String(input.email ?? '').trim();
++  const role = String(input.role);
++  if (!name) return 'Enter a name';
++  if (!/^\S+@\S+\.\S+$/.test(email)) return 'Enter a valid email address';
++  if (!['Admin', 'Editor', 'Viewer'].includes(role)) return 'Choose a role';
++  change((users) => {
++    const id = Number(input.id) || Math.max(0, ...users.map((user) => user.id)) + 1;
++    const user = { id, name, email, role };
++    return input.id ? users.map((old) => (old.id === id ? user : old)) : [...users, user];
++  });
++  return '';
++}
++
++export function deleteUser(id: number) {
++  change((users) => users.filter((user) => user.id !== id));
 +}

@@ -2,4 +2,4 @@
 
 use Illuminate\Support\Facades\Route;
 
-Route::livewire('/', 'guestbook');
+Route::livewire('/', 'users');

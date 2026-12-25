@@ -1,37 +1,23 @@
---- first-load/apps/next/app/page.tsx	2026-12-23 22:05:16.955393836 +0700
-+++ server/next-dynamic/app/page.tsx	2026-12-23 22:30:00.000000000 +0700
-@@ -1,29 +1,18 @@
+--- first-load/apps/next/app/page.tsx
++++ server/next-dynamic/app/page.tsx
+@@ -1,17 +1,8 @@
 -import { Suspense } from 'react';
 -import { connection } from 'next/server';
- import { getLikes, notes } from '@/lib/guestbook';
- import { LikeButton } from './like-button';
+ import { getUsers } from '@/lib/users';
+ import { Users } from './users';
  
--async function Guestbook() {
+-async function UserList() {
 -  await connection();
-+export const dynamic = 'force-dynamic';
-+
-+export default function Page() {
-   return (
--    <>
-+    <main>
-+      <h1>Guestbook</h1>
-       <ul>
-         {notes.map((note) => (
-           <li key={note}>{note}</li>
-         ))}
-       </ul>
-       <LikeButton initial={getLikes()} />
--    </>
--  );
+-  return <Users users={await getUsers()} />;
 -}
--
++export const dynamic = 'force-dynamic';
+ 
 -export default function Page() {
 -  return (
--    <main>
--      <h1>Guestbook</h1>
--      <Suspense>
--        <Guestbook />
--      </Suspense>
-     </main>
-   );
+-    <Suspense>
+-      <UserList />
+-    </Suspense>
+-  );
++export default async function Page() {
++  return <Users users={await getUsers()} />;
  }

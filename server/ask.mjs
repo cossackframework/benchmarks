@@ -1,5 +1,6 @@
 import http from 'node:http';
 import net from 'node:net';
+import { lastName } from '../first-load/users.mjs';
 import { check, sleep } from './common.mjs';
 
 export const opens = url => new Promise(resolve => {
@@ -11,7 +12,7 @@ const get = url => new Promise(resolve => {
   http.get(url, { agent: false }, response => {
     let text = '';
     response.on('data', data => { text += data; });
-    response.on('end', () => resolve(response.statusCode === 200 && text.includes('Lovely site') && text.includes('</html>')));
+    response.on('end', () => resolve(response.statusCode === 200 && text.includes(lastName) && text.includes('</html>')));
     response.on('error', () => resolve(false));
   }).on('error', () => resolve(false));
 });

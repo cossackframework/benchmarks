@@ -1,7 +1,7 @@
 ---
 import { ClientRouter } from 'astro:transitions';
-import LikeButton from '../components/LikeButton';
-import { getLikes, notes } from '../guestbook';
+import Users from '../components/Users';
+import { getUsers } from '../users';
 
 export const prerender = false;
 ---
@@ -17,12 +17,6 @@ export const prerender = false;
 		<ClientRouter />
 	</head>
 	<body>
-		<main>
-			<h1>Guestbook</h1>
-			<ul>
-				{notes.map((note) => <li>{note}</li>)}
-			</ul>
-			<LikeButton client:load initial={getLikes()} />
-		</main>
+		<Users client:load initial={await getUsers()} />
 	</body>
 </html>

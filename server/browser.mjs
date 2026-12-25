@@ -1,9 +1,10 @@
-// What a reader sees, and when: the first byte, the first paint, the largest paint, and a button that works.
+// What a reader sees, and when: the first byte, the first paint, the largest paint, and a Delete button that works.
 import http from 'node:http';
 import net from 'node:net';
 import zlib from 'node:zlib';
 import { chromium } from 'playwright';
 import { check, core, launch, median, save, stop, untilReady } from './common.mjs';
+import { lastDelete, reset, rows } from '../first-load/users.mjs';
 import { servers } from './servers.mjs';
 
 const rounds = Number(process.env.ROUNDS ?? 9);
@@ -32,7 +33,7 @@ function proxy(server) {
       onward.on('error', () => { response.statusCode = 502; response.end(); });
       request.pipe(onward);
     });
-    // WebSockets pass through as they are. Cossack's page opens one.
+    // WebSockets pass through as they are. No page here opens one.
     front.on('upgrade', (request, socket, head) => {
       const onward = net.connect(Number(target.port), '127.0.0.1', () => {
         onward.write(`${request.method} ${request.url} HTTP/1.1\r\n${Object.entries(request.headers).map(([name, value]) => `${name}: ${value}`).join('\r\n')}\r\n\r\n`);
@@ -45,7 +46,9 @@ function proxy(server) {
   });
 }
 
-async function visit(browser, url, limits) {
+async function visit(browser, server, limits) {
+  // The last visit deleted a user.
+  reset(server.cwd);
   const context = await browser.newContext({ viewport: limits ? { width: 390, height: 844 } : { width: 1280, height: 800 } });
   try {
     const page = await context.newPage(), session = await context.newCDPSession(page);
@@ -55,11 +58,11 @@ async function visit(browser, url, limits) {
       await session.send('Network.emulateNetworkConditions', { offline: false, ...network });
       await session.send('Emulation.setCPUThrottlingRate', { rate: slowdown });
     }
-    await page.addInitScript(() => {
+    await page.addInitScript(({ rows, lastDelete }) => {
       const seen = window.seen = { blocked: 0 };
       new PerformanceObserver(list => { for (const entry of list.getEntries()) seen.largest = entry.startTime; }).observe({ type: 'largest-contentful-paint', buffered: true });
       new PerformanceObserver(list => { for (const entry of list.getEntries()) seen.blocked += Math.max(0, entry.duration - 50); }).observe({ type: 'longtask', buffered: true });
-      // Presses the button every 25 ms until a press sends something to the server, and then waits for the new count.
+      // Presses the button every 25 ms until a press sends something to the server, and then waits for the shorter table.
       // It must not go on after that: Next.js runs its server functions one after another and shows the result at the end.
       let pressed = -1, handled = false;
       const sends = () => { if (performance.now() - pressed < 24) handled = true; };
@@ -68,7 +71,7 @@ async function visit(browser, url, limits) {
       XMLHttpRequest.prototype.send = function () { sends(); return send.apply(this, arguments); };
       WebSocket.prototype.send = function () { sends(); return socket.apply(this, arguments); };
       const press = () => {
-        const button = document.querySelector('main button'), count = button?.textContent.match(/\d+/)?.[0];
+        const button = document.querySelector(lastDelete), count = document.querySelectorAll(rows).length;
         if (button && seen.from === undefined) seen.from = count;
         if (button && count !== seen.from) { seen.answer = performance.now(); return; }
         // A send that was not ours: go on after a while.
@@ -78,8 +81,8 @@ async function visit(browser, url, limits) {
       };
       // The paint comes first: a click would end the search for the largest paint.
       new PerformanceObserver(list => { if (list.getEntriesByName('first-contentful-paint').length) setTimeout(press, 50); }).observe({ type: 'paint', buffered: true });
-    });
-    await page.goto(url, { waitUntil: 'commit' });
+    }, { rows, lastDelete });
+    await page.goto(server.front, { waitUntil: 'commit' });
     await page.waitForFunction(() => window.seen.answer, null, { timeout: 30_000, polling: 50 });
     return await page.evaluate(() => {
       const [navigation] = performance.getEntriesByType('navigation');
@@ -93,6 +96,7 @@ const browser = await chromium.launch();
 const fronts = [];
 try {
   for (const server of list) {
+    reset(server.cwd);
     launch(server);
     await untilReady(server);
     fronts.push(await proxy(server));
@@ -102,7 +106,7 @@ try {
   }
   for (let round = 0; round < rounds; round++) for (let index = 0; index < list.length; index++) {
     const server = list[(index + round * 3) % list.length];
-    for (const [name, limits] of Object.entries(profiles)) results[server.name][name].push(await visit(browser, server.front, limits).catch(error => { throw new Error(`${server.name}, ${name}: ${error.message}`); }));
+    for (const [name, limits] of Object.entries(profiles)) results[server.name][name].push(await visit(browser, server, limits).catch(error => { throw new Error(`${server.name}, ${name}: ${error.message}`); }));
   }
 } finally {
   await browser.close();

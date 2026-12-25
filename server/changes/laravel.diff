@@ -42,81 +42,144 @@ index 40bb13b..f7d45ea 100644
  # CACHE_PREFIX=
  
  MEMCACHED_HOST=127.0.0.1
-diff --git a/.gitignore b/.gitignore
-index 7be55e2..31282db 100644
---- a/.gitignore
-+++ b/.gitignore
-@@ -25,3 +25,7 @@ _ide_helper.php
- Homestead.json
- Homestead.yaml
- Thumbs.db
-+/frankenphp
-+
-+**/caddy
-+frankenphp-worker.php
-diff --git a/app/Guestbook.php b/app/Guestbook.php
+diff --git a/app/Users.php b/app/Users.php
 new file mode 100644
-index 0000000..7425daa
+index 0000000..dba8248
 --- /dev/null
-+++ b/app/Guestbook.php
-@@ -0,0 +1,21 @@
++++ b/app/Users.php
+@@ -0,0 +1,37 @@
 +<?php
 +
 +namespace App;
 +
++use Illuminate\Support\Collection;
 +use Illuminate\Support\Facades\Cache;
++use Illuminate\Support\Facades\File;
 +
-+/** PHP-FPM keeps nothing in memory between requests, so the count is in the file cache. */
-+class Guestbook
++class Users
 +{
-+    public const NOTES = ['Hello from Kyiv', 'Lovely site', 'See you soon'];
-+
-+    public static function likes(): int
++    public static function all(): Collection
 +    {
-+        return (int) Cache::get('likes', 0);
++        return collect(File::json(base_path('data/users.json')));
 +    }
 +
-+    public static function addLike(): int
++    /** Adds a user, or changes the one with this id. */
++    public static function save(?int $id, array $data): void
 +    {
-+        return (int) Cache::increment('likes');
++        self::change(fn (Collection $users) => $id
++            ? $users->map(fn ($user) => $user['id'] === $id ? ['id' => $id, ...$data] : $user)
++            : $users->push(['id' => $users->max('id') + 1, ...$data]));
++    }
++
++    public static function delete(int $id): void
++    {
++        self::change(fn (Collection $users) => $users->where('id', '!=', $id)->values());
++    }
++
++    /** PHP serves requests in several processes, so a change needs a lock. */
++    private static function change(callable $update): void
++    {
++        Cache::lock('users', 5)->block(5, fn () => File::replace(
++            base_path('data/users.json'),
++            $update(self::all())->toJson(JSON_PRETTY_PRINT),
++        ));
 +    }
 +}
-diff --git a/resources/views/components/guestbook.blade.php b/resources/views/components/guestbook.blade.php
+diff --git a/resources/views/components/users.blade.php b/resources/views/components/users.blade.php
 new file mode 100644
-index 0000000..9d8b0c3
+index 0000000..6c7ae56
 --- /dev/null
-+++ b/resources/views/components/guestbook.blade.php
-@@ -0,0 +1,31 @@
++++ b/resources/views/components/users.blade.php
+@@ -0,0 +1,90 @@
 +<?php
 +
-+use App\Guestbook;
++use App\Users;
++use Livewire\Attributes\Computed;
++use Livewire\Attributes\Validate;
 +use Livewire\Component;
 +
 +new class extends Component
 +{
-+    public array $notes = Guestbook::NOTES;
-+    public int $likes = 0;
++    public ?int $editing = null;
 +
-+    public function mount()
++    #[Validate('required')]
++    public string $name = '';
++
++    #[Validate('required|email')]
++    public string $email = '';
++
++    #[Validate('in:Admin,Editor,Viewer')]
++    public string $role = 'Admin';
++
++    #[Computed]
++    public function users()
 +    {
-+        $this->likes = Guestbook::likes();
++        return Users::all();
 +    }
 +
-+    public function like()
++    public function edit(int $id)
 +    {
-+        $this->likes = Guestbook::addLike();
++        $this->editing = $id;
++        $this->fill(collect($this->users->firstWhere('id', $id))->only('name', 'email', 'role'));
++    }
++
++    public function save()
++    {
++        Users::save($this->editing, $this->validate());
++        $this->reset();
++    }
++
++    public function cancel()
++    {
++        $this->reset();
++    }
++
++    public function remove(int $id)
++    {
++        Users::delete($id);
 +    }
 +};
 +?>
 +
 +<main>
-+    <h1>Guestbook</h1>
-+    <ul>
-+        @foreach ($notes as $note)
-+            <li>{{ $note }}</li>
-+        @endforeach
-+    </ul>
-+    <button wire:click="like">Like {{ $likes }}</button>
++    <h1>Users</h1>
++    <form wire:submit="save">
++        <label>Name <input wire:model="name"></label>
++        <label>Email <input wire:model="email"></label>
++        <label>
++            Role
++            <select wire:model="role">
++                @foreach (['Admin', 'Editor', 'Viewer'] as $option)
++                    <option>{{ $option }}</option>
++                @endforeach
++            </select>
++        </label>
++        <button>{{ $editing ? 'Save' : 'Add' }}</button>
++        @if ($editing)
++            <button type="button" wire:click="cancel">Cancel</button>
++        @endif
++        @if ($errors->any())
++            <p role="alert">{{ $errors->first() }}</p>
++        @endif
++    </form>
++    <table>
++        <thead>
++            <tr><th>Name</th><th>Email</th><th>Role</th><th></th></tr>
++        </thead>
++        <tbody>
++            @foreach ($this->users as $user)
++                <tr wire:key="{{ $user['id'] }}">
++                    <td>{{ $user['name'] }}</td>
++                    <td>{{ $user['email'] }}</td>
++                    <td>{{ $user['role'] }}</td>
++                    <td>
++                        <button wire:click="edit({{ $user['id'] }})">Edit</button>
++                        <button wire:click="remove({{ $user['id'] }})">Delete</button>
++                    </td>
++                </tr>
++            @endforeach
++        </tbody>
++    </table>
 +</main>
 diff --git a/resources/views/layouts/app.blade.php b/resources/views/layouts/app.blade.php
 new file mode 100644
@@ -136,7 +199,7 @@ index 0000000..b293b1c
 +    </body>
 +</html>
 diff --git a/routes/web.php b/routes/web.php
-index 86a06c5..e0d743e 100644
+index 86a06c5..fbcd686 100644
 --- a/routes/web.php
 +++ b/routes/web.php
 @@ -2,6 +2,4 @@
@@ -146,4 +209,4 @@ index 86a06c5..e0d743e 100644
 -Route::get('/', function () {
 -    return view('welcome');
 -});
-+Route::livewire('/', 'guestbook');
++Route::livewire('/', 'users');

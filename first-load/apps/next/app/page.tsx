@@ -1,29 +1,17 @@
 import { Suspense } from 'react';
 import { connection } from 'next/server';
-import { getLikes, notes } from '@/lib/guestbook';
-import { LikeButton } from './like-button';
+import { getUsers } from '@/lib/users';
+import { Users } from './users';
 
-async function Guestbook() {
+async function UserList() {
   await connection();
-  return (
-    <>
-      <ul>
-        {notes.map((note) => (
-          <li key={note}>{note}</li>
-        ))}
-      </ul>
-      <LikeButton initial={getLikes()} />
-    </>
-  );
+  return <Users users={await getUsers()} />;
 }
 
 export default function Page() {
   return (
-    <main>
-      <h1>Guestbook</h1>
-      <Suspense>
-        <Guestbook />
-      </Suspense>
-    </main>
+    <Suspense>
+      <UserList />
+    </Suspense>
   );
 }

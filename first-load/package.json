@@ -5,10 +5,12 @@
   "type": "module",
   "scripts": {
     "setup": "node setup.mjs",
-    "measure": "node measure.mjs"
+    "measure": "node measure.mjs",
+    "tokens": "node tokens.mjs"
   },
   "devDependencies": {
-    "playwright": "1.62.1"
+    "gpt-tokenizer": "4.1.2",
+    "playwright": "1.66.1"
   },
   "packageManager": "pnpm@12.10.1"
 }

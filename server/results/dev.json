@@ -1,73 +1,76 @@
 {
-  "date": "2026-12-23",
-  "cpu": "Intel(R) Xeon(R) CPU E5-2673 v4 @ 2.30GHz",
-  "loadAverage": 4.6,
-  "node": "v24.19.0",
+  "date": "2026-12-25",
+  "machine": "Intel Core i7-8700 (6 cores, 12 threads, 3.2 GHz), 48 GB DDR4-2133, Windows 11 Pro with WSL2 (Ubuntu 26.04, 23.4 GiB for Linux)",
+  "cpu": "Intel(R) Core(TM) i7-8700 CPU @ 3.20GHz",
+  "threads": 12,
+  "memoryGiB": 23.4,
+  "loadAverage": 2.4,
+  "node": "v24.24.0",
   "versions": {
-    "cossack": "0.9.11",
+    "cossack": "1.0.0-rc.2",
     "astro-react": "7.5.3",
-    "tanstack-start": "1.170.1",
+    "tanstack-start": "1.170.3",
     "next": "16.5.3"
   },
   "php": {
     "laravel": "Laravel Framework 13.49.0",
-    "fpm": "PHP 8.3.6 (cli) (built: Dec 17 2026 16:03:43) (NTS)",
-    "octane": "FrankenPHP v1.14.2 PHP 8.6.1 Caddy v2.11.9 h1:bhZtcRKQOq0fuLvEgCdPYvUxXyGn9kzjG4lh2332DTE="
+    "fpm": "PHP 8.5.4 (cli) (built: Dec 17 2026 12:10:49) (NTS)",
+    "octane": "FrankenPHP v1.14.3 PHP 8.6.1 Caddy v2.11.9 h1:bhZtcRKQOq0fuLvEgCdPYvUxXyGn9kzjG4lh2332DTE="
   },
-  "cores": "40-47",
+  "cores": "4-11",
   "results": {
     "cossack": {
       "clean": {
-        "port": 1298,
-        "html": 3302,
-        "works": 3854
+        "port": 706,
+        "html": 1680,
+        "works": 2025
       },
       "again": {
-        "port": 878,
-        "html": 2956,
-        "works": 3441
+        "port": 482,
+        "html": 1440,
+        "works": 1710
       }
     },
     "astro-react": {
       "clean": {
-        "port": 1621,
-        "html": 5070,
-        "works": 5934,
-        "says": 486
+        "port": 728,
+        "html": 2307,
+        "works": 2750,
+        "says": 196
       },
       "again": {
-        "port": 1587,
-        "html": 5055,
-        "works": 5714,
-        "says": 408
+        "port": 671,
+        "html": 2257,
+        "works": 2561,
+        "says": 173
       }
     },
     "tanstack-start": {
       "clean": {
-        "port": 1638,
-        "html": 3425,
-        "works": 4981,
-        "says": 1544
+        "port": 744,
+        "html": 1603,
+        "works": 2421,
+        "says": 704
       },
       "again": {
-        "port": 1599,
-        "html": 3333,
-        "works": 4968,
-        "says": 1510
+        "port": 708,
+        "html": 1551,
+        "works": 2383,
+        "says": 675
       }
     },
     "next": {
       "clean": {
-        "port": 800,
-        "html": 4006,
-        "works": 4848,
-        "says": 605
+        "port": 358,
+        "html": 1898,
+        "works": 2462,
+        "says": 253
       },
       "again": {
-        "port": 889,
-        "html": 4095,
-        "works": 4928,
-        "says": 672
+        "port": 375,
+        "html": 1854,
+        "works": 2357,
+        "says": 255
       }
     }
   }

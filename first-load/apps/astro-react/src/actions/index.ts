@@ -1,6 +1,14 @@
 import { defineAction } from 'astro:actions';
-import { addLike } from '../guestbook';
+import { deleteUser, getUsers, saveUser, type UserInput } from '../users';
 
 export const server = {
-  like: defineAction({ handler: async () => addLike() }),
+  save: defineAction({
+    handler: async (input: UserInput) => ({ error: saveUser(input), users: await getUsers() }),
+  }),
+  remove: defineAction({
+    handler: async (id: number) => {
+      deleteUser(id);
+      return getUsers();
+    },
+  }),
 };
