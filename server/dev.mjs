@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright';
 import { apps, shell } from '../first-load/apps.mjs';
+import { lastDelete, reset, rows, users } from '../first-load/users.mjs';
 import { opens, page } from './ask.mjs';
 import { check, launch, median, save, sleep, stop, undisturbed } from './common.mjs';
 
@@ -25,6 +26,7 @@ const list = apps.filter(app => !wanted.length || wanted.includes(app.name)).map
 const browser = await chromium.launch();
 async function once(server) {
   check(!await opens(server.url), 'an earlier server still runs');
+  reset(server.cwd);
   const from = performance.now();
   launch(server);
   try {
@@ -34,12 +36,13 @@ async function once(server) {
     // The HTML can come long before the page works, so a browser also has to press the button.
     const tab = await browser.newPage();
     await tab.goto(server.url, { waitUntil: 'commit' });
-    const button = tab.locator('main button');
+    const button = tab.locator(lastDelete);
     for (;;) {
       check(performance.now() - from < 60_000, `${server.name}: the button never worked`);
       await button.click({ timeout: 10_000 }).catch(() => {});
       await sleep(20);
-      if (/[1-9]/.test(await button.innerText({ timeout: 10_000 }).catch(() => ''))) break;
+      const left = await tab.locator(rows).count().catch(() => 0);
+      if (left && left < users.length) break;
     }
     const works = performance.now() - from;
     await tab.close();

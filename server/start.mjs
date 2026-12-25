@@ -2,12 +2,14 @@
 import fs from 'node:fs';
 import { check, core, launch, median, save, sleep, stop, undisturbed } from './common.mjs';
 import { opens, page } from './ask.mjs';
+import { reset } from '../first-load/users.mjs';
 import { servers } from './servers.mjs';
 
 const rounds = Number(process.env.ROUNDS ?? 9);
 const wanted = process.argv.slice(2);
 const list = servers().filter(server => !wanted.length || wanted.includes(server.name));
 
+for (const server of list) reset(server.cwd);
 const results = Object.fromEntries(list.map(server => [server.name, { rounds: [] }]));
 for (let round = 0; round < rounds; round++) for (let index = 0; index < list.length; index++) {
   const server = list[(index + round * 3) % list.length];

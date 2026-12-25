@@ -2,6 +2,7 @@ import { execFileSync, spawn, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { lastName } from '../first-load/users.mjs';
 
 export const root = import.meta.dirname;
 const run = path.resolve(root, process.env.RUN_DIR ?? 'run');
@@ -37,7 +38,7 @@ export async function stop(...servers) {
 
 export async function untilReady(server) {
   for (let attempt = 0; attempt < 100; attempt++) {
-    try { const response = await fetch(server.url), html = await response.text(); if (response.ok && html.includes('Lovely site')) return html; } catch { /* Not ready. */ }
+    try { const response = await fetch(server.url), html = await response.text(); if (response.ok && html.includes(lastName)) return html; } catch { /* Not ready. */ }
     await sleep(200);
   }
   throw new Error(`${server.name} did not send the page:\n${fs.readFileSync(server.log, 'utf8')}`);
@@ -63,7 +64,7 @@ export function save(name, result) {
   const versions = Object.fromEntries([['cossack', '@cossackframework/core'], ['astro-react', 'astro'], ['tanstack-start', '@tanstack/react-start'], ['next', 'next']]
     .map(([app, module]) => [app, JSON.parse(fs.readFileSync(path.join(root, '../first-load/apps', app, 'node_modules', module, 'package.json'), 'utf8')).version]));
   fs.mkdirSync(path.join(root, 'results'), { recursive: true });
-  fs.writeFileSync(path.join(root, 'results', `${name}.json`), `${JSON.stringify({ date: new Date().toISOString().slice(0, 10), cpu: os.cpus()[0].model, loadAverage: Number(os.loadavg()[0].toFixed(1)), node: process.version, versions,
+  fs.writeFileSync(path.join(root, 'results', `${name}.json`), `${JSON.stringify({ date: new Date().toISOString().slice(0, 10), machine: process.env.MACHINE, cpu: os.cpus()[0].model, threads: os.cpus().length, memoryGiB: Number((os.totalmem() / 2 ** 30).toFixed(1)), loadAverage: Number(os.loadavg()[0].toFixed(1)), node: process.version, versions,
     php: { laravel: version('php', ['artisan', '--version']), fpm: version('php', ['-v']), octane: version('./frankenphp', ['version']) }, ...result }, null, 2)}\n`);
 }
 

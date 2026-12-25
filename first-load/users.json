@@ -1,0 +1,146 @@
+[
+  {
+    "id": 1,
+    "name": "Ada Kovalenko",
+    "email": "ada.kovalenko@example.com",
+    "role": "Viewer"
+  },
+  {
+    "id": 2,
+    "name": "Bohdan Shevchenko",
+    "email": "bohdan.shevchenko@example.com",
+    "role": "Editor"
+  },
+  {
+    "id": 3,
+    "name": "Clara Nguyen",
+    "email": "clara.nguyen@example.com",
+    "role": "Viewer"
+  },
+  {
+    "id": 4,
+    "name": "Dmytro Bondar",
+    "email": "dmytro.bondar@example.com",
+    "role": "Admin"
+  },
+  {
+    "id": 5,
+    "name": "Elena Marchenko",
+    "email": "elena.marchenko@example.com",
+    "role": "Viewer"
+  },
+  {
+    "id": 6,
+    "name": "Felix Tran",
+    "email": "felix.tran@example.com",
+    "role": "Editor"
+  },
+  {
+    "id": 7,
+    "name": "Grace Oliynyk",
+    "email": "grace.oliynyk@example.com",
+    "role": "Viewer"
+  },
+  {
+    "id": 8,
+    "name": "Hugo Martin",
+    "email": "hugo.martin@example.com",
+    "role": "Admin"
+  },
+  {
+    "id": 9,
+    "name": "Iryna Lysenko",
+    "email": "iryna.lysenko@example.com",
+    "role": "Viewer"
+  },
+  {
+    "id": 10,
+    "name": "Jonas Weber",
+    "email": "jonas.weber@example.com",
+    "role": "Editor"
+  },
+  {
+    "id": 11,
+    "name": "Kateryna Moroz",
+    "email": "kateryna.moroz@example.com",
+    "role": "Viewer"
+  },
+  {
+    "id": 12,
+    "name": "Leo Rossi",
+    "email": "leo.rossi@example.com",
+    "role": "Admin"
+  },
+  {
+    "id": 13,
+    "name": "Mariia Savchenko",
+    "email": "mariia.savchenko@example.com",
+    "role": "Viewer"
+  },
+  {
+    "id": 14,
+    "name": "Nadia Rahman",
+    "email": "nadia.rahman@example.com",
+    "role": "Editor"
+  },
+  {
+    "id": 15,
+    "name": "Oleh Petrenko",
+    "email": "oleh.petrenko@example.com",
+    "role": "Viewer"
+  },
+  {
+    "id": 16,
+    "name": "Paula Costa",
+    "email": "paula.costa@example.com",
+    "role": "Admin"
+  },
+  {
+    "id": 17,
+    "name": "Quinn Murphy",
+    "email": "quinn.murphy@example.com",
+    "role": "Viewer"
+  },
+  {
+    "id": 18,
+    "name": "Roman Kravets",
+    "email": "roman.kravets@example.com",
+    "role": "Editor"
+  },
+  {
+    "id": 19,
+    "name": "Sofia Andersson",
+    "email": "sofia.andersson@example.com",
+    "role": "Viewer"
+  },
+  {
+    "id": 20,
+    "name": "Taras Melnyk",
+    "email": "taras.melnyk@example.com",
+    "role": "Admin"
+  },
+  {
+    "id": 21,
+    "name": "Uma Patel",
+    "email": "uma.patel@example.com",
+    "role": "Viewer"
+  },
+  {
+    "id": 22,
+    "name": "Viktor Hrytsenko",
+    "email": "viktor.hrytsenko@example.com",
+    "role": "Editor"
+  },
+  {
+    "id": 23,
+    "name": "Wendy Clark",
+    "email": "wendy.clark@example.com",
+    "role": "Viewer"
+  },
+  {
+    "id": 24,
+    "name": "Zlata Zinchenko",
+    "email": "zlata.zinchenko@example.com",
+    "role": "Admin"
+  }
+]

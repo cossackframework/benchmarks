@@ -1,56 +1,135 @@
 diff --git a/src/pages/index.ts b/src/pages/index.ts
-index f74d78f..373b270 100644
+index f74d78f..3ced19f 100644
 --- a/src/pages/index.ts
 +++ b/src/pages/index.ts
-@@ -1,9 +1,29 @@
+@@ -1,9 +1,76 @@
 -import { Cossack, Page } from '@cossackframework/core';
-+import { Cossack, Page, Server, State } from '@cossackframework/core';
- import { html } from '@cossackframework/renderer';
-+import { addLike, getLikes, notes } from '../server/guestbook';
+-import { html } from '@cossackframework/renderer';
++import { Client, ClientState, Cossack, Page, Server, State } from '@cossackframework/core';
++import { html, preventDefault } from '@cossackframework/renderer';
++import { deleteUser, getUsers, saveUser, type User, type UserInput } from '../server/users';
 +
 +@Page()
-+export default class GuestbookPage extends Cossack {
-+  @State() notes: string[] = [];
-+  @State() likes = 0;
++export default class UsersPage extends Cossack {
++  @State({ send: false }) users: User[] = [];
++  @ClientState() editing?: User;
++  @ClientState() error = '';
 +
 +  async init() {
-+    this.notes = notes;
-+    this.likes = getLikes();
++    this.users = await getUsers();
 +  }
 +
 +  @Server()
-+  async like() {
-+    this.likes = addLike();
++  async save(input: UserInput) {
++    const error = saveUser(input);
++    this.users = await getUsers();
++    return error;
++  }
++
++  @Server()
++  async remove(id: number) {
++    deleteUser(id);
++    this.users = await getUsers();
++  }
++
++  @Client()
++  async submit(event: Event) {
++    const form = event.target as HTMLFormElement;
++    this.error = await this.save({ ...this.editing, ...Object.fromEntries(new FormData(form)) });
++    if (this.error) return;
++    this.editing = undefined;
++    form.reset();
 +  }
  
 -@Page({ transport: 'http' })
 -export default class HomePage extends Cossack {
    render() {
 -    return html`<main><h1>Welcome to Cossack</h1><p>Edit src/pages/index.ts to get started.</p></main>`;
++    const { editing } = this;
 +    return html`
 +      <main>
-+        <h1>Guestbook</h1>
-+        <ul>${this.notes.map((note) => html`<li>${note}</li>`)}</ul>
-+        <button @click=${this.like}>Like ${this.likes}</button>
++        <h1>Users</h1>
++        <form @submit=${preventDefault(this.submit)}>
++          <label>Name <input name="name" .value=${editing?.name ?? ''}></label>
++          <label>Email <input name="email" .value=${editing?.email ?? ''}></label>
++          <label>
++            Role
++            <select name="role">
++              ${['Admin', 'Editor', 'Viewer'].map((role) => html`<option ?selected=${role === editing?.role}>${role}</option>`)}
++            </select>
++          </label>
++          <button>${editing ? 'Save' : 'Add'}</button>
++          ${editing ? html`<button type="button" @click=${() => (this.editing = undefined)}>Cancel</button>` : ''}
++          ${this.error ? html`<p role="alert">${this.error}</p>` : ''}
++        </form>
++        <table>
++          <thead>
++            <tr><th>Name</th><th>Email</th><th>Role</th><th></th></tr>
++          </thead>
++          <tbody>
++            ${this.users.map((user) => html`
++              <tr>
++                <td>${user.name}</td>
++                <td>${user.email}</td>
++                <td>${user.role}</td>
++                <td>
++                  <button @click=${() => (this.editing = user)}>Edit</button>
++                  <button @click=${() => this.remove(user.id)}>Delete</button>
++                </td>
++              </tr>
++            `)}
++          </tbody>
++        </table>
 +      </main>
 +    `;
    }
  }
-diff --git a/src/server/guestbook.ts b/src/server/guestbook.ts
+diff --git a/src/server/users.ts b/src/server/users.ts
 new file mode 100644
-index 0000000..d00b3f9
+index 0000000..80e36a2
 --- /dev/null
-+++ b/src/server/guestbook.ts
-@@ -0,0 +1,12 @@
-+export const notes = ['Hello from Kyiv', 'Lovely site', 'See you soon'];
++++ b/src/server/users.ts
+@@ -0,0 +1,43 @@
++import { readFileSync, renameSync, writeFileSync } from 'node:fs';
++import { readFile } from 'node:fs/promises';
 +
-+let likes = 0;
-+
-+export function getLikes() {
-+  return likes;
++export interface User {
++  id: number;
++  name: string;
++  email: string;
++  role: string;
 +}
 +
-+export function addLike() {
-+  likes += 1;
-+  return likes;
++export type UserInput = { [key in keyof User]?: unknown };
++
++const file = 'data/users.json';
++
++export async function getUsers(): Promise<User[]> {
++  return JSON.parse(await readFile(file, 'utf8'));
++}
++
++function change(update: (users: User[]) => User[]) {
++  const users = update(JSON.parse(readFileSync(file, 'utf8')));
++  writeFileSync(`${file}.tmp`, JSON.stringify(users, null, 2));
++  renameSync(`${file}.tmp`, file);
++}
++
++/** Adds a user, or changes the one with this id. Returns what is wrong with the input, or an empty string. */
++export function saveUser(input: UserInput): string {
++  const name = String(input.name ?? '').trim();
++  const email = String(input.email ?? '').trim();
++  const role = String(input.role);
++  if (!name) return 'Enter a name';
++  if (!/^\S+@\S+\.\S+$/.test(email)) return 'Enter a valid email address';
++  if (!['Admin', 'Editor', 'Viewer'].includes(role)) return 'Choose a role';
++  change((users) => {
++    const id = Number(input.id) || Math.max(0, ...users.map((user) => user.id)) + 1;
++    const user = { id, name, email, role };
++    return input.id ? users.map((old) => (old.id === id ? user : old)) : [...users, user];
++  });
++  return '';
++}
++
++export function deleteUser(id: number) {
++  change((users) => users.filter((user) => user.id !== id));
 +}
