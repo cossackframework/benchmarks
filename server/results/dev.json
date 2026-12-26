@@ -1,13 +1,13 @@
 {
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "machine": "Intel Core i7-8700 (6 cores, 12 threads, 3.2 GHz), 48 GB DDR4-2133, Windows 11 Pro with WSL2 (Ubuntu 26.04, 23.4 GiB for Linux)",
   "cpu": "Intel(R) Core(TM) i7-8700 CPU @ 3.20GHz",
   "threads": 12,
   "memoryGiB": 23.4,
-  "loadAverage": 2.4,
+  "loadAverage": 2.5,
   "node": "v24.24.0",
   "versions": {
-    "cossack": "1.0.0-rc.2",
+    "cossack": "1.0.0-rc.3",
     "astro-react": "7.5.3",
     "tanstack-start": "1.170.3",
     "next": "16.5.3"
@@ -21,56 +21,56 @@
   "results": {
     "cossack": {
       "clean": {
-        "port": 706,
-        "html": 1680,
-        "works": 2025
+        "port": 684,
+        "html": 1618,
+        "works": 1918
       },
       "again": {
-        "port": 482,
-        "html": 1440,
-        "works": 1710
+        "port": 465,
+        "html": 1399,
+        "works": 1679
       }
     },
     "astro-react": {
       "clean": {
-        "port": 728,
-        "html": 2307,
-        "works": 2750,
+        "port": 722,
+        "html": 2310,
+        "works": 2786,
         "says": 196
       },
       "again": {
-        "port": 671,
-        "html": 2257,
-        "works": 2561,
-        "says": 173
+        "port": 674,
+        "html": 2207,
+        "works": 2511,
+        "says": 171
       }
     },
     "tanstack-start": {
       "clean": {
-        "port": 744,
-        "html": 1603,
-        "works": 2421,
-        "says": 704
+        "port": 732,
+        "html": 1574,
+        "works": 2379,
+        "says": 691
       },
       "again": {
-        "port": 708,
-        "html": 1551,
-        "works": 2383,
-        "says": 675
+        "port": 707,
+        "html": 1547,
+        "works": 2361,
+        "says": 666
       }
     },
     "next": {
       "clean": {
         "port": 358,
-        "html": 1898,
-        "works": 2462,
-        "says": 253
+        "html": 1879,
+        "works": 2352,
+        "says": 254
       },
       "again": {
-        "port": 375,
-        "html": 1854,
-        "works": 2357,
-        "says": 255
+        "port": 379,
+        "html": 1863,
+        "works": 2398,
+        "says": 253
       }
     }
   }

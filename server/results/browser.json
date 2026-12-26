@@ -1,13 +1,13 @@
 {
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "machine": "Intel Core i7-8700 (6 cores, 12 threads, 3.2 GHz), 48 GB DDR4-2133, Windows 11 Pro with WSL2 (Ubuntu 26.04, 23.4 GiB for Linux)",
   "cpu": "Intel(R) Core(TM) i7-8700 CPU @ 3.20GHz",
   "threads": 12,
   "memoryGiB": 23.4,
-  "loadAverage": 1.2,
+  "loadAverage": 1.3,
   "node": "v24.24.0",
   "versions": {
-    "cossack": "1.0.0-rc.2",
+    "cossack": "1.0.0-rc.3",
     "astro-react": "7.5.3",
     "tanstack-start": "1.170.3",
     "next": "16.5.3"
@@ -32,142 +32,142 @@
   "results": {
     "cossack": {
       "desktop": {
-        "firstByte": 3.7,
+        "firstByte": 3.4,
         "firstPaint": 32,
         "largestPaint": 32,
-        "works": 102.1,
-        "answer": 112.6,
+        "works": 100.6,
+        "answer": 112.3,
         "blocked": 0,
-        "bytes": 74409
+        "bytes": 74966
       },
       "phone": {
         "firstByte": 150,
         "firstPaint": 224,
         "largestPaint": 224,
-        "works": 773.3,
-        "answer": 961.8,
+        "works": 773.7,
+        "answer": 962.4,
         "blocked": 0,
-        "bytes": 74409
+        "bytes": 74972
       }
     },
     "astro-react": {
       "desktop": {
-        "firstByte": 3.1,
+        "firstByte": 3.2,
         "firstPaint": 32,
         "largestPaint": 32,
-        "works": 97.2,
-        "answer": 110.2,
+        "works": 96.5,
+        "answer": 109.7,
         "blocked": 0,
-        "bytes": 83090
+        "bytes": 83089
       },
       "phone": {
         "firstByte": 150.1,
-        "firstPaint": 228,
-        "largestPaint": 228,
-        "works": 762.7,
-        "answer": 963.6,
+        "firstPaint": 232,
+        "largestPaint": 232,
+        "works": 761.6,
+        "answer": 962.7,
         "blocked": 0,
-        "bytes": 83082
+        "bytes": 83090
       }
     },
     "tanstack-start": {
       "desktop": {
-        "firstByte": 3,
-        "firstPaint": 40,
-        "largestPaint": 40,
-        "works": 101,
-        "answer": 127.6,
+        "firstByte": 2.8,
+        "firstPaint": 36,
+        "largestPaint": 36,
+        "works": 98.1,
+        "answer": 124.9,
         "blocked": 0,
-        "bytes": 116425
+        "bytes": 116423
       },
       "phone": {
-        "firstByte": 150,
-        "firstPaint": 380,
-        "largestPaint": 380,
-        "works": 978.5,
-        "answer": 1343.5,
+        "firstByte": 150.1,
+        "firstPaint": 376,
+        "largestPaint": 376,
+        "works": 971.7,
+        "answer": 1339.4,
         "blocked": 0,
-        "bytes": 116426
+        "bytes": 116425
       }
     },
     "next": {
       "desktop": {
         "firstByte": 2.9,
-        "firstPaint": 340,
-        "largestPaint": 340,
-        "works": 396.9,
-        "answer": 426.4,
+        "firstPaint": 76,
+        "largestPaint": 76,
+        "works": 137.1,
+        "answer": 182.9,
         "blocked": 0,
-        "bytes": 144596
+        "bytes": 144597
       },
       "phone": {
-        "firstByte": 150,
+        "firstByte": 150.1,
         "firstPaint": 388,
         "largestPaint": 388,
-        "works": 1525.2,
-        "answer": 3622.6,
-        "blocked": 43,
-        "bytes": 170080
+        "works": 1347.7,
+        "answer": 2434.6,
+        "blocked": 45,
+        "bytes": 156411
       }
     },
     "next-dynamic": {
       "desktop": {
-        "firstByte": 6.6,
+        "firstByte": 6.8,
         "firstPaint": 44,
         "largestPaint": 44,
-        "works": 127.7,
-        "answer": 155.4,
+        "works": 124.9,
+        "answer": 151.8,
         "blocked": 0,
-        "bytes": 143256
+        "bytes": 143254
       },
       "phone": {
-        "firstByte": 150,
-        "firstPaint": 376,
-        "largestPaint": 376,
-        "works": 1346.4,
-        "answer": 2595.2,
-        "blocked": 30,
-        "bytes": 156933
+        "firstByte": 150.1,
+        "firstPaint": 372,
+        "largestPaint": 372,
+        "works": 1330.6,
+        "answer": 2421.6,
+        "blocked": 31,
+        "bytes": 155018
       }
     },
     "laravel-fpm": {
       "desktop": {
-        "firstByte": 6.9,
+        "firstByte": 7,
         "firstPaint": 32,
         "largestPaint": 32,
-        "works": 102.9,
-        "answer": 139.1,
+        "works": 102.7,
+        "answer": 138.1,
         "blocked": 0,
-        "bytes": 89976
+        "bytes": 90044
       },
       "phone": {
         "firstByte": 150.1,
         "firstPaint": 232,
         "largestPaint": 232,
-        "works": 821.3,
-        "answer": 1065.7,
+        "works": 821.6,
+        "answer": 1064.6,
         "blocked": 0,
-        "bytes": 90082
+        "bytes": 90049
       }
     },
     "laravel-octane": {
       "desktop": {
-        "firstByte": 4.6,
+        "firstByte": 4.7,
         "firstPaint": 32,
         "largestPaint": 32,
-        "works": 99.2,
-        "answer": 131.5,
+        "works": 99.8,
+        "answer": 132.6,
         "blocked": 0,
-        "bytes": 90018
+        "bytes": 90012
       },
       "phone": {
         "firstByte": 150.1,
         "firstPaint": 232,
         "largestPaint": 232,
-        "works": 820,
-        "answer": 1064.9,
+        "works": 821.1,
+        "answer": 1066,
         "blocked": 0,
-        "bytes": 89953
+        "bytes": 89956
       }
     }
   }
