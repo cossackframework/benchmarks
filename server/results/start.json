@@ -1,13 +1,13 @@
 {
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "machine": "Intel Core i7-8700 (6 cores, 12 threads, 3.2 GHz), 48 GB DDR4-2133, Windows 11 Pro with WSL2 (Ubuntu 26.04, 23.4 GiB for Linux)",
   "cpu": "Intel(R) Core(TM) i7-8700 CPU @ 3.20GHz",
   "threads": 12,
   "memoryGiB": 23.4,
-  "loadAverage": 0.7,
+  "loadAverage": 0.6,
   "node": "v24.24.0",
   "versions": {
-    "cossack": "1.0.0-rc.2",
+    "cossack": "1.0.0-rc.3",
     "astro-react": "7.5.3",
     "tanstack-start": "1.170.3",
     "next": "16.5.3"
@@ -21,141 +21,141 @@
   "results": {
     "plain-node": {
       "rounds": [
-        74,
+        72,
+        68,
+        69,
         67,
-        69,
-        69,
-        71,
         66,
-        69,
-        75,
+        71,
+        68,
+        77,
         74
       ],
-      "port": 62.5,
-      "firstPage": 69,
+      "port": 62.6,
+      "firstPage": 69.1,
       "secondPage": 1.6,
-      "afterRest": 8.6
+      "afterRest": 9.8
     },
     "cossack": {
       "rounds": [
-        175,
-        166,
-        179,
+        169,
+        172,
+        167,
         161,
-        199,
         174,
-        175,
-        174,
+        161,
+        165,
+        170,
         166
       ],
-      "port": 132.5,
-      "firstPage": 173.8,
-      "secondPage": 12.5,
-      "afterRest": 48
+      "port": 124.6,
+      "firstPage": 167.3,
+      "secondPage": 14.7,
+      "afterRest": 48.9
     },
     "astro-react": {
       "rounds": [
+        168,
+        173,
+        172,
         178,
-        180,
         172,
         173,
-        175,
-        188,
         178,
         172,
-        176
+        178
       ],
-      "port": 137.8,
-      "firstPage": 175.5,
-      "secondPage": 7.6,
-      "afterRest": 45.3
+      "port": 134,
+      "firstPage": 173.2,
+      "secondPage": 7.7,
+      "afterRest": 42.6
     },
     "tanstack-start": {
       "rounds": [
         146,
-        141,
-        139,
-        142,
-        137,
+        163,
         138,
-        141,
         140,
-        137
+        138,
+        137,
+        140,
+        141,
+        139
       ],
-      "port": 73.6,
-      "firstPage": 139.9,
+      "port": 73.4,
+      "firstPage": 139.5,
       "secondPage": 7.4,
-      "afterRest": 73.9
+      "afterRest": 73
     },
     "next": {
       "rounds": [
         531,
-        531,
-        546,
-        552,
-        553,
+        525,
+        530,
+        526,
+        526,
+        522,
+        532,
         538,
-        546,
-        546,
-        531
+        526
       ],
-      "port": 260.9,
-      "firstPage": 545.6,
-      "secondPage": 23,
-      "afterRest": 109.8,
-      "says": 140
+      "port": 248,
+      "firstPage": 526.3,
+      "secondPage": 22.3,
+      "afterRest": 108.2,
+      "says": 139
     },
     "next-dynamic": {
       "rounds": [
-        507,
-        537,
+        498,
+        489,
+        497,
         502,
-        504,
+        500,
         497,
-        503,
-        494,
+        501,
         497,
-        495
+        496
       ],
-      "port": 251.8,
-      "firstPage": 502.4,
+      "port": 250.6,
+      "firstPage": 497.3,
       "secondPage": 13.2,
-      "afterRest": 79.8,
+      "afterRest": 79.4,
       "says": 139
     },
     "laravel-fpm": {
       "rounds": [
-        248,
+        265,
+        250,
+        256,
+        250,
+        245,
         246,
-        259,
         247,
-        249,
-        248,
-        248,
         247,
-        251
+        257
       ],
-      "port": 13.6,
-      "firstPage": 247.9,
-      "secondPage": 6.1,
-      "afterRest": 207.5
+      "port": 14,
+      "firstPage": 249.7,
+      "secondPage": 5.9,
+      "afterRest": 209.4
     },
     "laravel-octane": {
       "rounds": [
+        761,
+        622,
         607,
+        619,
         600,
-        592,
-        592,
-        584,
-        598,
-        691,
-        604,
-        613
+        575,
+        609,
+        583,
+        627
       ],
-      "port": 558,
-      "firstPage": 600.2,
+      "port": 563,
+      "firstPage": 609.4,
       "secondPage": 3.7,
-      "afterRest": 45.7
+      "afterRest": 55.1
     }
   }
 }

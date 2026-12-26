@@ -68,6 +68,7 @@ Laravel's caches for configuration, routes and views are on. Its starter keeps s
 - The apps do not do the same work. Livewire starts a session and signs its state, and Next.js sends the page in two parts.
 - The two Laravel servers have different versions of PHP. See `results/`.
 - The page has no images, no fonts and little text, so FCP and LCP are the same here. On a real page, LCP is mostly your images.
+- The two Next.js servers differ from visit to visit in `browser`. When we repeated the test, `works` on the phone was anywhere from 1.3 to 1.7 seconds, and the first paint of `next` on the desktop was either about 0.06 or about 0.35 seconds. So its medians can move between runs of the same version.
 - One core says nothing about how well a server uses many.
 - It says nothing about Cloudflare Workers, where Cossack also runs.
 - We make Cossack, and we know it best. If we set up another framework badly, send us a better way.

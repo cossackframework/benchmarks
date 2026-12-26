@@ -1,13 +1,13 @@
 {
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "machine": "Intel Core i7-8700 (6 cores, 12 threads, 3.2 GHz), 48 GB DDR4-2133, Windows 11 Pro with WSL2 (Ubuntu 26.04, 23.4 GiB for Linux)",
   "cpu": "Intel(R) Core(TM) i7-8700 CPU @ 3.20GHz",
   "threads": 12,
   "memoryGiB": 23.4,
-  "loadAverage": 3.1,
+  "loadAverage": 3.3,
   "node": "v24.24.0",
   "versions": {
-    "cossack": "1.0.0-rc.2",
+    "cossack": "1.0.0-rc.3",
     "astro-react": "7.5.3",
     "tanstack-start": "1.170.3",
     "next": "16.5.3"
@@ -20,50 +20,50 @@
   "cores": "4-11",
   "results": {
     "cossack": {
-      "clean": 1912,
-      "again": 1856,
-      "typesAlone": 135,
+      "clean": 1870,
+      "again": 1845,
+      "typesAlone": 138,
       "rounds": [
-        2032,
-        1902,
-        1971,
-        1902,
-        1912
+        1873,
+        1870,
+        1881,
+        1867,
+        1865
       ]
     },
     "astro-react": {
-      "clean": 1256,
-      "again": 1169,
+      "clean": 1271,
+      "again": 1162,
       "rounds": [
-        1256,
-        1253,
-        1279,
-        1253,
-        1280
+        1274,
+        1249,
+        1271,
+        1266,
+        1271
       ]
     },
     "tanstack-start": {
-      "clean": 1350,
-      "again": 1351,
-      "typesAlone": 1612,
+      "clean": 1340,
+      "again": 1338,
+      "typesAlone": 1613,
       "rounds": [
-        1350,
+        1351,
+        1331,
+        1345,
         1329,
-        1321,
-        1461,
-        1363
+        1340
       ]
     },
     "next": {
-      "clean": 3710,
-      "again": 2060,
-      "typesInside": 1395,
+      "clean": 3677,
+      "again": 2059,
+      "typesInside": 1382,
       "rounds": [
-        3710,
-        3628,
-        3764,
-        3726,
-        3667
+        3687,
+        3729,
+        3639,
+        3677,
+        3626
       ]
     }
   }

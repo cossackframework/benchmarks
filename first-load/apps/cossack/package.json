@@ -5,7 +5,7 @@
   "cossack": {
     "runtime": "node",
     "features": [],
-    "template": "1.0.0-rc.2"
+    "template": "1.0.0-rc.3"
   },
   "scripts": {
     "dev": "node --env-file-if-exists=.env scripts/dev.js",
@@ -17,17 +17,17 @@
     "format": "prettier --write \"src/**/*.ts\""
   },
   "dependencies": {
-    "@cossackframework/core": "^1.0.0-rc.2",
-    "@cossackframework/framework": "^1.0.0-rc.2",
-    "@cossackframework/renderer": "^1.0.0-rc.2",
-    "cossack": "^1.0.0-rc.2",
-    "hono": "^4.13.26",
-    "@cossackframework/node-adapter": "^1.0.0-rc.2",
+    "@cossackframework/core": "^1.0.0-rc.3",
+    "@cossackframework/framework": "^1.0.0-rc.3",
+    "@cossackframework/renderer": "^1.0.0-rc.3",
+    "cossack": "^1.0.0-rc.3",
+    "hono": "^5.0.5",
+    "@cossackframework/node-adapter": "^1.0.0-rc.3",
     "@hono/node-server": "^2.1.6",
     "ws": "^8.23.0"
   },
   "devDependencies": {
-    "@cossackframework/typescript-plugin": "^1.0.0-rc.2",
+    "@cossackframework/typescript-plugin": "^1.0.0-rc.3",
     "@types/node": "^22.0.0",
     "@tailwindcss/vite": "^4.3.3",
     "prettier": "^3.4.0",
