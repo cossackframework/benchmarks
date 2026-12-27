@@ -1,13 +1,13 @@
 {
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "machine": "Intel Core i7-8700 (6 cores, 12 threads, 3.2 GHz), 48 GB DDR4-2133, Windows 11 Pro with WSL2 (Ubuntu 26.04, 23.4 GiB for Linux)",
   "cpu": "Intel(R) Core(TM) i7-8700 CPU @ 3.20GHz",
   "threads": 12,
   "memoryGiB": 23.4,
-  "loadAverage": 0.6,
+  "loadAverage": 0.9,
   "node": "v24.24.0",
   "versions": {
-    "cossack": "1.0.0-rc.3",
+    "cossack": "1.0.0-rc.5",
     "astro-react": "7.5.3",
     "tanstack-start": "1.170.3",
     "next": "16.5.3"
@@ -21,141 +21,141 @@
   "results": {
     "plain-node": {
       "rounds": [
-        72,
-        68,
-        69,
+        73,
+        73,
+        66,
+        67,
         67,
         66,
+        69,
         71,
-        68,
-        77,
-        74
+        68
       ],
-      "port": 62.6,
-      "firstPage": 69.1,
+      "port": 61,
+      "firstPage": 67.6,
       "secondPage": 1.6,
-      "afterRest": 9.8
+      "afterRest": 9.9
     },
     "cossack": {
       "rounds": [
-        169,
-        172,
+        176,
+        191,
+        179,
+        173,
+        171,
         167,
-        161,
-        174,
-        161,
         165,
-        170,
-        166
+        169,
+        177
       ],
-      "port": 124.6,
-      "firstPage": 167.3,
-      "secondPage": 14.7,
-      "afterRest": 48.9
+      "port": 128.8,
+      "firstPage": 173.1,
+      "secondPage": 12,
+      "afterRest": 49.3
     },
     "astro-react": {
       "rounds": [
-        168,
-        173,
+        171,
+        176,
+        169,
         172,
-        178,
+        169,
         172,
-        173,
-        178,
-        172,
-        178
+        171,
+        179,
+        169
       ],
-      "port": 134,
-      "firstPage": 173.2,
-      "secondPage": 7.7,
-      "afterRest": 42.6
+      "port": 132.9,
+      "firstPage": 171,
+      "secondPage": 7.4,
+      "afterRest": 44.3
     },
     "tanstack-start": {
       "rounds": [
-        146,
-        163,
-        138,
-        140,
-        138,
-        137,
-        140,
+        147,
+        142,
         141,
-        139
+        146,
+        153,
+        153,
+        143,
+        141,
+        137
       ],
-      "port": 73.4,
-      "firstPage": 139.5,
-      "secondPage": 7.4,
-      "afterRest": 73
+      "port": 76.4,
+      "firstPage": 142.7,
+      "secondPage": 7.2,
+      "afterRest": 72.8
     },
     "next": {
       "rounds": [
-        531,
+        528,
         525,
-        530,
-        526,
-        526,
-        522,
+        527,
         532,
-        538,
-        526
+        526,
+        536,
+        520,
+        528,
+        524
       ],
-      "port": 248,
-      "firstPage": 526.3,
-      "secondPage": 22.3,
-      "afterRest": 108.2,
-      "says": 139
+      "port": 248.2,
+      "firstPage": 527,
+      "secondPage": 22.8,
+      "afterRest": 107.7,
+      "says": 137
     },
     "next-dynamic": {
       "rounds": [
-        498,
+        492,
+        490,
+        490,
+        487,
         489,
-        497,
-        502,
-        500,
-        497,
-        501,
-        497,
-        496
+        495,
+        494,
+        492,
+        497
       ],
-      "port": 250.6,
-      "firstPage": 497.3,
-      "secondPage": 13.2,
-      "afterRest": 79.4,
-      "says": 139
+      "port": 245.7,
+      "firstPage": 492,
+      "secondPage": 13,
+      "afterRest": 78.5,
+      "says": 136
     },
     "laravel-fpm": {
       "rounds": [
-        265,
-        250,
-        256,
-        250,
-        245,
+        260,
+        248,
+        249,
         246,
+        245,
         247,
-        247,
-        257
+        245,
+        245,
+        246
       ],
-      "port": 14,
-      "firstPage": 249.7,
-      "secondPage": 5.9,
-      "afterRest": 209.4
+      "port": 13.7,
+      "firstPage": 246.5,
+      "secondPage": 5.8,
+      "afterRest": 208.9
     },
     "laravel-octane": {
       "rounds": [
-        761,
-        622,
-        607,
-        619,
-        600,
-        575,
-        609,
-        583,
-        627
+        721,
+        599,
+        605,
+        571,
+        580,
+        558,
+        578,
+        601,
+        572
       ],
-      "port": 563,
-      "firstPage": 609.4,
-      "secondPage": 3.7,
-      "afterRest": 55.1
+      "port": 529.7,
+      "firstPage": 579.9,
+      "secondPage": 5.7,
+      "afterRest": 45.3
     }
   }
 }
