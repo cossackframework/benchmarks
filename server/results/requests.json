@@ -1,13 +1,13 @@
 {
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "machine": "Intel Core i7-8700 (6 cores, 12 threads, 3.2 GHz), 48 GB DDR4-2133, Windows 11 Pro with WSL2 (Ubuntu 26.04, 23.4 GiB for Linux)",
   "cpu": "Intel(R) Core(TM) i7-8700 CPU @ 3.20GHz",
   "threads": 12,
   "memoryGiB": 23.4,
-  "loadAverage": 3.6,
+  "loadAverage": 2.8,
   "node": "v24.24.0",
   "versions": {
-    "cossack": "1.0.0-rc.3",
+    "cossack": "1.0.0-rc.5",
     "astro-react": "7.5.3",
     "tanstack-start": "1.170.3",
     "next": "16.5.3"
@@ -26,306 +26,306 @@
     "plain-node": {
       "rounds": [
         {
-          "perSecond": 7265,
-          "perCpuSecond": 7250,
+          "perSecond": 7594,
+          "perCpuSecond": 7594,
           "cpuShare": 1,
-          "slower": 0.05
+          "slower": 0
         },
         {
-          "perSecond": 7557,
-          "perCpuSecond": 7602,
-          "cpuShare": 0.99,
-          "slower": 0.04
-        },
-        {
-          "perSecond": 7686,
-          "perCpuSecond": 7701,
+          "perSecond": 7675,
+          "perCpuSecond": 7691,
           "cpuShare": 1,
           "slower": 0.07
         },
         {
-          "perSecond": 7559,
-          "perCpuSecond": 7590,
+          "perSecond": 7901,
+          "perCpuSecond": 7901,
           "cpuShare": 1,
-          "slower": 0.09
+          "slower": 0.05
         },
         {
-          "perSecond": 7636,
-          "perCpuSecond": 7666,
+          "perSecond": 7799,
+          "perCpuSecond": 7846,
+          "cpuShare": 0.99,
+          "slower": 0.07
+        },
+        {
+          "perSecond": 7831,
+          "perCpuSecond": 7862,
           "cpuShare": 1,
-          "slower": 0.08
+          "slower": 0.04
         }
       ],
       "htmlBytes": 3339,
-      "perSecond": 7559,
-      "perCpuSecond": 7602,
+      "perSecond": 7799,
+      "perCpuSecond": 7846,
       "cpuShare": 1
     },
     "cossack": {
       "rounds": [
         {
-          "perSecond": 1008,
-          "perCpuSecond": 1006,
+          "perSecond": 972,
+          "perCpuSecond": 969,
           "cpuShare": 1,
           "slower": 0.08
         },
         {
-          "perSecond": 1015,
-          "perCpuSecond": 1005,
-          "cpuShare": 1.01,
-          "slower": 0.03
-        },
-        {
-          "perSecond": 1015,
-          "perCpuSecond": 1007,
-          "cpuShare": 1.01,
+          "perSecond": 950,
+          "perCpuSecond": 948,
+          "cpuShare": 1,
           "slower": 0.01
         },
         {
-          "perSecond": 982,
-          "perCpuSecond": 1002,
-          "cpuShare": 0.98,
-          "slower": 0.05
+          "perSecond": 972,
+          "perCpuSecond": 972,
+          "cpuShare": 1,
+          "slower": 0.03
         },
         {
-          "perSecond": 998,
-          "perCpuSecond": 998,
-          "cpuShare": 1,
+          "perSecond": 955,
+          "perCpuSecond": 977,
+          "cpuShare": 0.98,
           "slower": 0.07
+        },
+        {
+          "perSecond": 959,
+          "perCpuSecond": 961,
+          "cpuShare": 1,
+          "slower": 0.04
         }
       ],
-      "htmlBytes": 9416,
-      "perSecond": 1008,
-      "perCpuSecond": 1005,
+      "htmlBytes": 9434,
+      "perSecond": 959,
+      "perCpuSecond": 969,
       "cpuShare": 1
     },
     "astro-react": {
       "rounds": [
         {
-          "perSecond": 819,
-          "perCpuSecond": 813,
+          "perSecond": 1009,
+          "perCpuSecond": 1003,
           "cpuShare": 1.01,
-          "slower": 0.01
+          "slower": 0.15
         },
         {
-          "perSecond": 1112,
-          "perCpuSecond": 1112,
+          "perSecond": 957,
+          "perCpuSecond": 954,
           "cpuShare": 1,
-          "slower": 0.04
+          "slower": 0
         },
         {
-          "perSecond": 1002,
-          "perCpuSecond": 1008,
+          "perSecond": 965,
+          "perCpuSecond": 971,
           "cpuShare": 0.99,
-          "slower": 0.01
+          "slower": 0
         },
         {
-          "perSecond": 936,
-          "perCpuSecond": 946,
-          "cpuShare": 0.99,
-          "slower": 0.05
+          "perSecond": 966,
+          "perCpuSecond": 985,
+          "cpuShare": 0.98,
+          "slower": 0.03
         },
         {
-          "perSecond": 802,
-          "perCpuSecond": 806,
+          "perSecond": 842,
+          "perCpuSecond": 847,
           "cpuShare": 0.99,
-          "slower": 0.06
+          "slower": 0.03
         }
       ],
       "htmlBytes": 13878,
-      "perSecond": 936,
-      "perCpuSecond": 946,
+      "perSecond": 965,
+      "perCpuSecond": 971,
       "cpuShare": 0.99
     },
     "tanstack-start": {
       "rounds": [
         {
-          "perSecond": 1372,
-          "perCpuSecond": 1375,
-          "cpuShare": 1,
-          "slower": 0.04
-        },
-        {
-          "perSecond": 1340,
-          "perCpuSecond": 1348,
-          "cpuShare": 0.99,
-          "slower": 0.04
-        },
-        {
-          "perSecond": 1330,
-          "perCpuSecond": 1335,
+          "perSecond": 1413,
+          "perCpuSecond": 1407,
           "cpuShare": 1,
           "slower": 0.03
         },
         {
-          "perSecond": 1288,
-          "perCpuSecond": 1296,
+          "perSecond": 1347,
+          "perCpuSecond": 1344,
+          "cpuShare": 1,
+          "slower": 0.04
+        },
+        {
+          "perSecond": 1304,
+          "perCpuSecond": 1312,
           "cpuShare": 0.99,
-          "slower": 0.05
+          "slower": 0.04
+        },
+        {
+          "perSecond": 1340,
+          "perCpuSecond": 1337,
+          "cpuShare": 1,
+          "slower": 0.04
         },
         {
           "perSecond": 1380,
-          "perCpuSecond": 1389,
-          "cpuShare": 0.99,
-          "slower": 0.11
+          "perCpuSecond": 1402,
+          "cpuShare": 0.98,
+          "slower": 0.01
         }
       ],
       "htmlBytes": 7620,
-      "perSecond": 1340,
-      "perCpuSecond": 1348,
-      "cpuShare": 0.99
+      "perSecond": 1347,
+      "perCpuSecond": 1344,
+      "cpuShare": 1
     },
     "next": {
       "rounds": [
         {
-          "perSecond": 185,
-          "perCpuSecond": 185,
-          "cpuShare": 1,
-          "slower": 0.04
-        },
-        {
-          "perSecond": 187,
-          "perCpuSecond": 187,
-          "cpuShare": 1,
-          "slower": 0.07
-        },
-        {
-          "perSecond": 190,
-          "perCpuSecond": 191,
+          "perSecond": 191,
+          "perCpuSecond": 193,
           "cpuShare": 0.99,
-          "slower": 0.04
+          "slower": 0.12
         },
         {
-          "perSecond": 188,
-          "perCpuSecond": 190,
-          "cpuShare": 0.99,
-          "slower": 0.08
+          "perSecond": 196,
+          "perCpuSecond": 197,
+          "cpuShare": 1,
+          "slower": 0.05
+        },
+        {
+          "perSecond": 199,
+          "perCpuSecond": 198,
+          "cpuShare": 1.01,
+          "slower": 0.05
         },
         {
           "perSecond": 194,
-          "perCpuSecond": 193,
+          "perCpuSecond": 197,
+          "cpuShare": 0.99,
+          "slower": 0.02
+        },
+        {
+          "perSecond": 197,
+          "perCpuSecond": 198,
           "cpuShare": 1,
-          "slower": 0.1
+          "slower": 0.05
         }
       ],
       "htmlBytes": 16836,
-      "perSecond": 188,
-      "perCpuSecond": 190,
+      "perSecond": 196,
+      "perCpuSecond": 197,
       "cpuShare": 1
     },
     "next-dynamic": {
       "rounds": [
         {
-          "perSecond": 355,
-          "perCpuSecond": 358,
+          "perSecond": 367,
+          "perCpuSecond": 369,
           "cpuShare": 0.99,
           "slower": 0.03
         },
         {
-          "perSecond": 337,
-          "perCpuSecond": 340,
-          "cpuShare": 0.99,
-          "slower": 0.01
-        },
-        {
-          "perSecond": 354,
-          "perCpuSecond": 358,
-          "cpuShare": 0.99,
-          "slower": 0.03
-        },
-        {
-          "perSecond": 358,
-          "perCpuSecond": 358,
+          "perSecond": 349,
+          "perCpuSecond": 349,
           "cpuShare": 1,
-          "slower": 0.1
+          "slower": 0.03
         },
         {
-          "perSecond": 368,
-          "perCpuSecond": 366,
+          "perSecond": 372,
+          "perCpuSecond": 372,
+          "cpuShare": 1,
+          "slower": 0.03
+        },
+        {
+          "perSecond": 365,
+          "perCpuSecond": 369,
+          "cpuShare": 0.99,
+          "slower": 0.04
+        },
+        {
+          "perSecond": 376,
+          "perCpuSecond": 374,
           "cpuShare": 1.01,
-          "slower": 0.1
+          "slower": 0.01
         }
       ],
       "htmlBytes": 11616,
-      "perSecond": 355,
-      "perCpuSecond": 358,
-      "cpuShare": 0.99
+      "perSecond": 367,
+      "perCpuSecond": 369,
+      "cpuShare": 1
     },
     "laravel-fpm": {
       "rounds": [
         {
-          "perSecond": 193,
-          "perCpuSecond": 195,
+          "perSecond": 198,
+          "perCpuSecond": 202,
+          "cpuShare": 0.98,
+          "slower": 0.03
+        },
+        {
+          "perSecond": 199,
+          "perCpuSecond": 202,
+          "cpuShare": 0.98,
+          "slower": 0.05
+        },
+        {
+          "perSecond": 197,
+          "perCpuSecond": 200,
+          "cpuShare": 0.99,
+          "slower": 0.04
+        },
+        {
+          "perSecond": 201,
+          "perCpuSecond": 203,
           "cpuShare": 0.99,
           "slower": 0.02
         },
         {
-          "perSecond": 193,
-          "perCpuSecond": 194,
+          "perSecond": 203,
+          "perCpuSecond": 203,
           "cpuShare": 1,
-          "slower": 0.03
-        },
-        {
-          "perSecond": 197,
-          "perCpuSecond": 195,
-          "cpuShare": 1.01,
-          "slower": 0.04
-        },
-        {
-          "perSecond": 194,
-          "perCpuSecond": 196,
-          "cpuShare": 0.99,
-          "slower": 0.08
-        },
-        {
-          "perSecond": 193,
-          "perCpuSecond": 195,
-          "cpuShare": 0.99,
-          "slower": 0.08
+          "slower": 0.06
         }
       ],
       "htmlBytes": 13095,
-      "perSecond": 193,
-      "perCpuSecond": 195,
+      "perSecond": 199,
+      "perCpuSecond": 202,
       "cpuShare": 0.99
     },
     "laravel-octane": {
       "rounds": [
         {
-          "perSecond": 344,
-          "perCpuSecond": 342,
-          "cpuShare": 1,
+          "perSecond": 347,
+          "perCpuSecond": 349,
+          "cpuShare": 0.99,
+          "slower": 0.05
+        },
+        {
+          "perSecond": 351,
+          "perCpuSecond": 349,
+          "cpuShare": 1.01,
+          "slower": 0.04
+        },
+        {
+          "perSecond": 349,
+          "perCpuSecond": 346,
+          "cpuShare": 1.01,
+          "slower": 0.04
+        },
+        {
+          "perSecond": 342,
+          "perCpuSecond": 345,
+          "cpuShare": 0.99,
           "slower": 0.03
         },
         {
-          "perSecond": 335,
-          "perCpuSecond": 341,
-          "cpuShare": 0.98,
+          "perSecond": 350,
+          "perCpuSecond": 343,
+          "cpuShare": 1.02,
           "slower": 0.06
-        },
-        {
-          "perSecond": 346,
-          "perCpuSecond": 344,
-          "cpuShare": 1.01,
-          "slower": 0.02
-        },
-        {
-          "perSecond": 332,
-          "perCpuSecond": 338,
-          "cpuShare": 0.98,
-          "slower": 0.1
-        },
-        {
-          "perSecond": 333,
-          "perCpuSecond": 336,
-          "cpuShare": 0.99,
-          "slower": 0.13
         }
       ],
       "htmlBytes": 13095,
-      "perSecond": 335,
-      "perCpuSecond": 341,
-      "cpuShare": 0.99
+      "perSecond": 349,
+      "perCpuSecond": 346,
+      "cpuShare": 1.01
     }
   }
 }

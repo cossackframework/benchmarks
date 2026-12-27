@@ -1,24 +1,24 @@
 {
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "node": "v24.24.0",
   "chromium": "161.0.8219.4",
   "results": {
     "cossack": {
       "framework": "@cossackframework/core",
-      "version": "1.0.0-rc.3",
-      "scriptGzip": 72481,
-      "scriptBytes": 243646,
-      "htmlGzip": 1666,
+      "version": "1.0.0-rc.5",
+      "scriptGzip": 72868,
+      "scriptBytes": 241081,
+      "htmlGzip": 1676,
       "scripts": [
         {
-          "path": "/assets/entry-client.D0-jzfJG.js",
-          "bytes": 239183,
-          "gzip": 71016
+          "path": "/assets/entry-client.C5mmBS7c.js",
+          "bytes": 237153,
+          "gzip": 71523
         },
         {
-          "path": "/assets/pages.D7Pri979.js",
-          "bytes": 4463,
-          "gzip": 1465
+          "path": "/assets/pages.CPRlq-HV.js",
+          "bytes": 3928,
+          "gzip": 1345
         }
       ]
     },
@@ -78,7 +78,7 @@
     "next": {
       "framework": "next",
       "version": "16.5.3",
-      "scriptGzip": 137989,
+      "scriptGzip": 137990,
       "scriptBytes": 462897,
       "htmlGzip": 3841,
       "scripts": [
@@ -103,9 +103,9 @@
           "gzip": 6038
         },
         {
-          "path": "/_next/static/chunks/3zywuuk7zg3lq.js",
+          "path": "/_next/static/chunks/2q1fzn-a-jcos.js",
           "bytes": 2225,
-          "gzip": 940
+          "gzip": 941
         },
         {
           "path": "/_next/static/chunks/42yqa269ptuxw.js",

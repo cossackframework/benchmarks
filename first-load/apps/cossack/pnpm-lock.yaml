@@ -9,23 +9,23 @@ importers:
   .:
     dependencies:
       '@cossackframework/core':
-        specifier: ^1.0.0-rc.3
-        version: 1.0.0-rc.3(hono@5.0.5)
+        specifier: ^1.0.0-rc.5
+        version: 1.0.0-rc.5(hono@5.0.5)
       '@cossackframework/framework':
-        specifier: ^1.0.0-rc.3
-        version: 1.0.0-rc.3(hono@5.0.5)(vite@8.1.7(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
+        specifier: ^1.0.0-rc.5
+        version: 1.0.0-rc.5(hono@5.0.5)(vite@8.1.7(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
       '@cossackframework/node-adapter':
-        specifier: ^1.0.0-rc.3
-        version: 1.0.0-rc.3(hono@5.0.5)(vite@8.1.7(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
+        specifier: ^1.0.0-rc.5
+        version: 1.0.0-rc.5(hono@5.0.5)(vite@8.1.7(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
       '@cossackframework/renderer':
-        specifier: ^1.0.0-rc.3
-        version: 1.0.0-rc.3
+        specifier: ^1.0.0-rc.5
+        version: 1.0.0-rc.5
       '@hono/node-server':
         specifier: ^2.1.6
         version: 2.1.13(hono@5.0.5)
       cossack:
-        specifier: ^1.0.0-rc.3
-        version: 1.0.0-rc.3(@types/node@22.20.8)(esbuild@0.28.2)(hono@5.0.5)(jiti@2.7.0)(yaml@2.9.1)
+        specifier: ^1.0.0-rc.5
+        version: 1.0.0-rc.5(@types/node@22.20.8)(esbuild@0.28.2)(hono@5.0.5)(jiti@2.7.0)(vitest@4.1.12(@opentelemetry/api@1.9.1)(@types/node@22.20.8)(vite@8.1.7(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)))(yaml@2.9.1)
       hono:
         specifier: ^5.0.5
         version: 5.0.5
@@ -34,8 +34,8 @@ importers:
         version: 8.23.4
     devDependencies:
       '@cossackframework/typescript-plugin':
-        specifier: ^1.0.0-rc.3
-        version: 1.0.0-rc.3
+        specifier: ^1.0.0-rc.5
+        version: 1.0.0-rc.5
       '@tailwindcss/vite':
         specifier: ^4.3.3
         version: 4.3.5(vite@8.1.7(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
@@ -142,21 +142,21 @@ packages:
     resolution: {integrity: sha512-sl4Bm6yiMNYrZKkqqDFWN0UfnWhlS8ivKxrYl+6t0gCLrqr8y3B2IqZZbFRkfaVVp7C/baApyh71P+LeE1A2sQ==}
     engines: {node: '>=18.0.0'}
 
-  '@cossackframework/core@1.0.0-rc.3':
-    resolution: {integrity: sha512-TCIDaflO2VBVicMY0hyN9lisBv6pOkoZh0aXnoo4WLYe/02WXbflS7Qi3A4P7J9ubWPzYX6NKzqFot+zVu13Wg==}
+  '@cossackframework/core@1.0.0-rc.5':
+    resolution: {integrity: sha512-Jxco1QAuVp4jXJQjsmTCNyM5TUHWTzrmzFnzVwME55dFlYFerfw7LSZhE6Ogxgc4fCtFePjdnV/lw1PM9fKNtQ==}
     engines: {node: '>=22.19'}
     peerDependencies:
       hono: ^5.0.5
 
-  '@cossackframework/framework@1.0.0-rc.3':
-    resolution: {integrity: sha512-519VJOEysGTRgyEsbY/qQM6eJIBKoPfyR1fYoCV4gC+ks7VQfonpxMzQDCWW8OTPCJcLJ1gbQmKQOxd1reMjnw==}
+  '@cossackframework/framework@1.0.0-rc.5':
+    resolution: {integrity: sha512-FspL1jMt+gzLAa51WZd0ZnjKhG0mGnh8u2eLPP4CgHWQ4qG7uC8TGZtDMMfaEZ/Dsr16dzuItVUrX3aXJYlDHg==}
     engines: {node: '>=22.19'}
     peerDependencies:
       hono: ^5.0.5
       vite: ^8.1.7
 
-  '@cossackframework/node-adapter@1.0.0-rc.3':
-    resolution: {integrity: sha512-bBi4wVCk957xg/CZIGupZY+nhalx5TFJdVldO7exEaifoeYaOqf1mH3idRpuOLWkikcfM542d0TwY5wxM0Ubgw==}
+  '@cossackframework/node-adapter@1.0.0-rc.5':
+    resolution: {integrity: sha512-vaRQQNsilx4iSrZd0mHzpH6pxmfGUUg5yAuyXgE9anYycp7MWg4z8MUIDiYb6fO6dCDL/MHqBgyGgsw7zgQaug==}
     engines: {node: '>=22.19'}
     peerDependencies:
       hono: ^5.0.5
@@ -165,16 +165,16 @@ packages:
       vite:
         optional: true
 
-  '@cossackframework/renderer@1.0.0-rc.3':
-    resolution: {integrity: sha512-mNq2kxvTwxwUL0FjnZO9oEu1lt1kSieDwx0cWOVAeqRGG20EjPttwAxkE2YTFNQdP22D6ynuD+uwTObGWzOBiw==}
+  '@cossackframework/renderer@1.0.0-rc.5':
+    resolution: {integrity: sha512-+iOBVV4O9bbeSuD9cWJN/n1OCplSTeAZ9P3Xqt0CMy0IEUbX0IDUU+dnoyZSm3lKcFA4zkXMvGVR8wZiuaEmsA==}
     engines: {node: '>=22.19'}
 
-  '@cossackframework/scaffold@1.0.0-rc.3':
-    resolution: {integrity: sha512-o1KHQeKV/Wd/Mm1Klk/VDSUMgF1e2INM7rh9DKa05RVJtMbPA5TrQz8O4eQX+DvE3JpRk9QHZvGVaWBobEUpCg==}
+  '@cossackframework/scaffold@1.0.0-rc.5':
+    resolution: {integrity: sha512-3Y52shSnFC4vW8M7Yx2W1+Jwg5brZbS2FzUgJlCGHEkcF+Y8Ngu7k/N8ImCYxNww/rY2Gufroo/fZuRBN283Kw==}
     engines: {node: '>=22.19'}
 
-  '@cossackframework/typescript-plugin@1.0.0-rc.3':
-    resolution: {integrity: sha512-LjAJXNLoNu6pBskwL/Egdmo64OQv10LrReqiRXB/X8+e8TeB3eeMaCPW+9mQDRI/sn8k+9PXTkRZdJhWdkOaNA==}
+  '@cossackframework/typescript-plugin@1.0.0-rc.5':
+    resolution: {integrity: sha512-EqhShRajcHJLKWqXkU5j5iosrKVCA2yTNs55kERSLGFOhi4ucIWJXEku4yJLZmV4H9J2CTPtMv2oOUNTRptaHg==}
     engines: {node: '>=22.19'}
 
   '@emnapi/core@1.11.1':
@@ -829,10 +829,18 @@ packages:
   convert-source-map@2.0.0:
     resolution: {integrity: sha512-Kvp459HrV2FEJ1CAsi1Ku+MY3kasH19TFykTz2xWmMeq6bk2NU3XXvfJ+Q61m0xktWwt+1HSYf3JZsTms3aRJg==}
 
-  cossack@1.0.0-rc.3:
-    resolution: {integrity: sha512-71IGMqFpb0KpSlzxUiNAgiyoitTfd/WLZjqwBSvK7oigauraMGu4ALv6wy454WxgvsS6U7BbD9yJ2uI4RnCSDA==}
+  cossack@1.0.0-rc.5:
+    resolution: {integrity: sha512-FVo0t9XaMH3Hjc+sUfuiImBZBiCF23volnI/sE3t69A7B0CeYAuXNcQRq3CuVjDZrbfy5YetOcuomBatEc8LEw==}
     engines: {node: '>=22.19'}
     hasBin: true
+    peerDependencies:
+      '@cossackframework/database': 1.0.0-rc.5
+      vitest: ^4.1.0
+    peerDependenciesMeta:
+      '@cossackframework/database':
+        optional: true
+      vitest:
+        optional: true
 
   css-tree@3.2.1:
     resolution: {integrity: sha512-X7sjQzceUhu1u7Y/ylrRZFU2FS6LRiFVp6rKLPg23y3x3c3DOKAwuXGDp+PAGjh6CSnCjYeAul8pcT8bAl+lSA==}
@@ -1672,17 +1680,17 @@ snapshots:
 
   '@aws/lambda-invoke-store@0.3.0': {}
 
-  '@cossackframework/core@1.0.0-rc.3(hono@5.0.5)':
+  '@cossackframework/core@1.0.0-rc.5(hono@5.0.5)':
     dependencies:
-      '@cossackframework/renderer': 1.0.0-rc.3
+      '@cossackframework/renderer': 1.0.0-rc.5
       hono: 5.0.5
 
-  '@cossackframework/framework@1.0.0-rc.3(hono@5.0.5)(vite@8.1.7(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))':
+  '@cossackframework/framework@1.0.0-rc.5(hono@5.0.5)(vite@8.1.7(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))':
     dependencies:
       '@aws-sdk/client-s3': 3.1197.0
       '@aws-sdk/s3-request-presigner': 3.1197.0
-      '@cossackframework/core': 1.0.0-rc.3(hono@5.0.5)
-      '@cossackframework/renderer': 1.0.0-rc.3
+      '@cossackframework/core': 1.0.0-rc.5(hono@5.0.5)
+      '@cossackframework/renderer': 1.0.0-rc.5
       '@types/mdast': 4.0.4
       hono: 5.0.5
       rehype-raw: 7.0.0
@@ -1701,9 +1709,9 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@cossackframework/node-adapter@1.0.0-rc.3(hono@5.0.5)(vite@8.1.7(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))':
+  '@cossackframework/node-adapter@1.0.0-rc.5(hono@5.0.5)(vite@8.1.7(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))':
     dependencies:
-      '@cossackframework/core': 1.0.0-rc.3(hono@5.0.5)
+      '@cossackframework/core': 1.0.0-rc.5(hono@5.0.5)
       '@hono/node-server': 2.1.13(hono@5.0.5)
       hono: 5.0.5
       nodemailer: 10.6.11
@@ -1714,21 +1722,21 @@ snapshots:
       - bufferutil
       - utf-8-validate
 
-  '@cossackframework/renderer@1.0.0-rc.3':
+  '@cossackframework/renderer@1.0.0-rc.5':
     dependencies:
       css-tree: 3.2.1
       parse5: 8.1.1
 
-  '@cossackframework/scaffold@1.0.0-rc.3(hono@5.0.5)':
+  '@cossackframework/scaffold@1.0.0-rc.5(hono@5.0.5)':
     dependencies:
-      '@cossackframework/core': 1.0.0-rc.3(hono@5.0.5)
+      '@cossackframework/core': 1.0.0-rc.5(hono@5.0.5)
       node-diff3: 4.0.0
       prompts: 2.4.2
       yaml: 2.9.1
     transitivePeerDependencies:
       - hono
 
-  '@cossackframework/typescript-plugin@1.0.0-rc.3': {}
+  '@cossackframework/typescript-plugin@1.0.0-rc.5': {}
 
   '@emnapi/core@1.11.1':
     dependencies:
@@ -2188,18 +2196,21 @@ snapshots:
 
   convert-source-map@2.0.0: {}
 
-  cossack@1.0.0-rc.3(@types/node@22.20.8)(esbuild@0.28.2)(hono@5.0.5)(jiti@2.7.0)(yaml@2.9.1):
+  cossack@1.0.0-rc.5(@types/node@22.20.8)(esbuild@0.28.2)(hono@5.0.5)(jiti@2.7.0)(vitest@4.1.12(@opentelemetry/api@1.9.1)(@types/node@22.20.8)(vite@8.1.7(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)))(yaml@2.9.1):
     dependencies:
-      '@cossackframework/core': 1.0.0-rc.3(hono@5.0.5)
-      '@cossackframework/framework': 1.0.0-rc.3(hono@5.0.5)(vite@8.1.7(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
-      '@cossackframework/renderer': 1.0.0-rc.3
-      '@cossackframework/scaffold': 1.0.0-rc.3(hono@5.0.5)
+      '@cossackframework/core': 1.0.0-rc.5(hono@5.0.5)
+      '@cossackframework/framework': 1.0.0-rc.5(hono@5.0.5)(vite@8.1.7(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
+      '@cossackframework/renderer': 1.0.0-rc.5
+      '@cossackframework/scaffold': 1.0.0-rc.5(hono@5.0.5)
       '@modelcontextprotocol/server': 2.6.0
+      parse5: 8.1.1
       prompts: 2.4.2
       tsx: 4.23.16
       typescript-api: typescript@6.0.3
       vite: 8.1.7(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)
       zod: 4.6.7
+    optionalDependencies:
+      vitest: 4.1.12(@opentelemetry/api@1.9.1)(@types/node@22.20.8)(vite@8.1.7(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
     transitivePeerDependencies:
       - '@types/node'
       - '@vitejs/devtools'
